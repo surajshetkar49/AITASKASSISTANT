@@ -1,0 +1,199 @@
+package com.example.tasksocial.features.smart_task_entry.ui
+
+import androidx.lifecycle.ViewModel
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import com.example.tasksocial.core.data.model.*
+import com.example.tasksocial.core.auth.AuthManager
+import com.example.tasksocial.core.theme.ThemeManager
+
+class ProfileViewModel : ViewModel() {
+    
+    var userProfile by mutableStateOf<UserProfile?>(null)
+        private set
+    
+    var isEditing by mutableStateOf(false)
+        private set
+    
+    var editableBio by mutableStateOf("")
+        private set
+    
+    var editableAcademicDetails by mutableStateOf(AcademicDetails())
+        private set
+    
+    var isLoading by mutableStateOf(false)
+        private set
+    
+    init {
+        loadUserProfile()
+    }
+    
+    private fun loadUserProfile() {
+        try {
+            isLoading = true
+            android.util.Log.d("ProfileViewModel", "Loading user profile...")
+            
+            // Ensure AuthManager is initialized
+            if (!AuthManager.isLoggedIn()) {
+                android.util.Log.d("ProfileViewModel", "User not logged in, creating guest profile")
+                createGuestProfile()
+                return
+            }
+            
+            val currentUser = AuthManager.getCurrentUser()
+            android.util.Log.d("ProfileViewModel", "Retrieved user: ${currentUser?.name}")
+            
+            if (currentUser != null) {
+                // Create profile with real user data
+                userProfile = UserProfile(
+                    user = currentUser,
+                    profilePictureUrl = null,
+                    bio = "",
+                    academicDetails = AcademicDetails(),
+                    productivityStats = ProductivityStats(),
+                    achievements = emptyList(),
+                    preferences = UserPreferences(
+                        isDarkMode = ThemeManager.isDarkMode,
+                        notificationsEnabled = true,
+                        taskReminders = true,
+                        studyReminders = true,
+                        pomodoroReminders = true,
+                        weeklyReports = true
+                    )
+                )
+                
+                editableBio = userProfile?.bio ?: ""
+                editableAcademicDetails = userProfile?.academicDetails ?: AcademicDetails()
+                android.util.Log.d("ProfileViewModel", "Profile created successfully for user: ${currentUser.name}")
+            } else {
+                android.util.Log.d("ProfileViewModel", "Current user is null, creating guest profile")
+                createGuestProfile()
+            }
+        } catch (e: Exception) {
+            // Handle any exceptions gracefully
+            android.util.Log.e("ProfileViewModel", "Error loading user profile", e)
+            createFallbackProfile()
+        } finally {
+            isLoading = false
+        }
+    }
+    
+    private fun createGuestProfile() {
+        android.util.Log.d("ProfileViewModel", "Creating guest profile")
+        val guestUser = User(
+            id = "guest",
+            name = "Guest User",
+            email = "",
+            phone = ""
+        )
+        
+        userProfile = UserProfile(
+            user = guestUser,
+            profilePictureUrl = null,
+            bio = "Welcome to TaskSocial! Please log in to customize your profile.",
+            academicDetails = AcademicDetails(),
+            productivityStats = ProductivityStats(),
+            achievements = emptyList(),
+            preferences = UserPreferences(
+                isDarkMode = ThemeManager.isDarkMode,
+                notificationsEnabled = true,
+                taskReminders = true,
+                studyReminders = true,
+                pomodoroReminders = true,
+                weeklyReports = true
+            )
+        )
+        
+        editableBio = userProfile?.bio ?: ""
+        editableAcademicDetails = userProfile?.academicDetails ?: AcademicDetails()
+    }
+    
+    private fun createFallbackProfile() {
+        android.util.Log.d("ProfileViewModel", "Creating fallback profile")
+        val fallbackUser = User(
+            id = "fallback",
+            name = "User",
+            email = "",
+            phone = ""
+        )
+        
+        userProfile = UserProfile(
+            user = fallbackUser,
+            profilePictureUrl = null,
+            bio = "Profile temporarily unavailable",
+            academicDetails = AcademicDetails(),
+            productivityStats = ProductivityStats(),
+            achievements = emptyList(),
+            preferences = UserPreferences(
+                isDarkMode = false,
+                notificationsEnabled = true,
+                taskReminders = true,
+                studyReminders = true,
+                pomodoroReminders = true,
+                weeklyReports = true
+            )
+        )
+        
+        editableBio = ""
+        editableAcademicDetails = AcademicDetails()
+    }
+    
+    fun toggleEditMode() {
+        isEditing = !isEditing
+        if (isEditing) {
+            editableBio = userProfile?.bio ?: ""
+            editableAcademicDetails = userProfile?.academicDetails ?: AcademicDetails()
+        }
+    }
+    
+    fun updateBio(newBio: String) {
+        editableBio = newBio
+    }
+    
+    fun updateAcademicDetails(details: AcademicDetails) {
+        editableAcademicDetails = details
+    }
+    
+    fun saveProfile() {
+        isLoading = true
+        userProfile = userProfile?.copy(
+            bio = editableBio,
+            academicDetails = editableAcademicDetails
+        )
+        isEditing = false
+        isLoading = false
+    }
+    
+    fun cancelEdit() {
+        editableBio = userProfile?.bio ?: ""
+        editableAcademicDetails = userProfile?.academicDetails ?: AcademicDetails()
+        isEditing = false
+    }
+    
+    fun toggleTheme() {
+        ThemeManager.toggleTheme()
+        userProfile?.let { profile ->
+            userProfile = profile.copy(
+                preferences = profile.preferences.copy(
+                    isDarkMode = ThemeManager.isDarkMode
+                )
+            )
+        }
+    }
+    
+    fun updateNotificationPreference(type: String, enabled: Boolean) {
+        val currentPrefs = userProfile?.preferences ?: return
+        val updatedPrefs = when (type) {
+            "notifications" -> currentPrefs.copy(notificationsEnabled = enabled)
+            "taskReminders" -> currentPrefs.copy(taskReminders = enabled)
+            "studyReminders" -> currentPrefs.copy(studyReminders = enabled)
+            "pomodoroReminders" -> currentPrefs.copy(pomodoroReminders = enabled)
+            "weeklyReports" -> currentPrefs.copy(weeklyReports = enabled)
+            else -> currentPrefs
+        }
+        
+        userProfile = userProfile?.copy(preferences = updatedPrefs)
+    }
+    
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false">798445776533-u8dk0ljid1jnbjrj3eef4mr3ln1ih7bo.apps.googleusercontent.com</string>
+    <string name="firebase_database_url" translatable="false">https://aitaskassistant-5154f-default-rtdb.firebaseio.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">798445776533</string>
+    <string name="google_api_key" translatable="false">AIzaSyC136lNkvVyJPsYjNjo8svP0Sv-0Pol9Ck</string>
+    <string name="google_app_id" translatable="false">1:798445776533:android:438c5419370ab05625f59c</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyC136lNkvVyJPsYjNjo8svP0Sv-0Pol9Ck</string>
+    <string name="google_storage_bucket" translatable="false">aitaskassistant-5154f.firebasestorage.app</string>
+    <string name="project_id" translatable="false">aitaskassistant-5154f</string>
+</resources>

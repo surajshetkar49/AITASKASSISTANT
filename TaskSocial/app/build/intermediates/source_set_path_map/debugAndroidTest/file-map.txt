@@ -1,0 +1,35 @@
+com.example.tasksocial.test.app-ui-unit-release-0 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\005fedf6a89498e09b506f3fd4cc0ae4\transformed\ui-unit-release\res
+com.example.tasksocial.test.app-savedstate-ktx-1.2.1-1 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\017be1ed98d16451ae72aa2809e86615\transformed\savedstate-ktx-1.2.1\res
+com.example.tasksocial.test.app-ui-geometry-release-2 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\08fdb37194258e0bb55de4842036e840\transformed\ui-geometry-release\res
+com.example.tasksocial.test.app-ui-test-junit4-release-3 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\099e5d80802cbce14dd307ed0215c9f1\transformed\ui-test-junit4-release\res
+com.example.tasksocial.test.app-ui-graphics-release-4 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0e95bd38e1d8d7c814ac6ae041c9b85d\transformed\ui-graphics-release\res
+com.example.tasksocial.test.app-lifecycle-livedata-core-2.6.2-5 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\14525a330c9719e696eaa094cf7ae9ca\transformed\lifecycle-livedata-core-2.6.2\res
+com.example.tasksocial.test.app-lifecycle-process-2.6.2-6 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\1cc69baa05ee22a7b5167a143c89dfed\transformed\lifecycle-process-2.6.2\res
+com.example.tasksocial.test.app-lifecycle-runtime-2.6.2-7 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\29ce3746a8404a8c2d60c215f689d1e1\transformed\lifecycle-runtime-2.6.2\res
+com.example.tasksocial.test.app-activity-compose-1.7.2-8 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2a6c831364560db7e22909c8495f79bf\transformed\activity-compose-1.7.2\res
+com.example.tasksocial.test.app-core-1.10.0-9 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\res
+com.example.tasksocial.test.app-core-ktx-1.8.0-10 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3b230e670939a2166f52a7cfa23891d5\transformed\core-ktx-1.8.0\res
+com.example.tasksocial.test.app-ui-test-release-11 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3e9e44992927e7433be80c0cca663322\transformed\ui-test-release\res
+com.example.tasksocial.test.app-emoji2-1.4.0-12 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c9b84523ee566fc474035c503cb2045\transformed\emoji2-1.4.0\res
+com.example.tasksocial.test.app-core-1.5.0-13 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4fd90a2d97feed3614e0ea5e2e2c5bf0\transformed\core-1.5.0\res
+com.example.tasksocial.test.app-ui-util-release-14 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5b6c63a16e0a80b0bf4cdb62de1731bf\transformed\ui-util-release\res
+com.example.tasksocial.test.app-lifecycle-runtime-ktx-2.6.2-15 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\66ac63c1f78e76291c9b440e1c963e31\transformed\lifecycle-runtime-ktx-2.6.2\res
+com.example.tasksocial.test.app-lifecycle-viewmodel-savedstate-2.6.2-16 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\72fc1647e7ad81314ea520cd5b699656\transformed\lifecycle-viewmodel-savedstate-2.6.2\res
+com.example.tasksocial.test.app-annotation-experimental-1.3.0-17 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8a12b982093624259d1d8bda9b3e4b1b\transformed\annotation-experimental-1.3.0\res
+com.example.tasksocial.test.app-core-runtime-2.2.0-18 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9489e61a92dabb37f550e8f7f1eadafc\transformed\core-runtime-2.2.0\res
+com.example.tasksocial.test.app-lifecycle-viewmodel-2.6.2-19 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a0c4c69815fdf0a4fced7d5725c72967\transformed\lifecycle-viewmodel-2.6.2\res
+com.example.tasksocial.test.app-activity-1.7.2-20 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a303c2e576f2df31e981657a94af1419\transformed\activity-1.7.2\res
+com.example.tasksocial.test.app-lifecycle-viewmodel-ktx-2.6.2-21 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a554fa8bb45ec9d53cd3d6349b13950f\transformed\lifecycle-viewmodel-ktx-2.6.2\res
+com.example.tasksocial.test.app-ui-release-22 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a63096c298e6fe69ad603ed75425c14d\transformed\ui-release\res
+com.example.tasksocial.test.app-activity-ktx-1.7.2-23 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ac72798cfec05b2bfeb05369a884f73d\transformed\activity-ktx-1.7.2\res
+com.example.tasksocial.test.app-customview-poolingcontainer-1.0.0-24 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c8ee582787badd56e0d190dfb8477df0\transformed\customview-poolingcontainer-1.0.0\res
+com.example.tasksocial.test.app-ui-text-release-25 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\cbaa24bb948020a5cde1f98649604daf\transformed\ui-text-release\res
+com.example.tasksocial.test.app-runtime-release-26 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\da93f7fda8b3dae33204c1c8db676366\transformed\runtime-release\res
+com.example.tasksocial.test.app-profileinstaller-1.3.1-27 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\res
+com.example.tasksocial.test.app-savedstate-1.2.1-28 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e33a455ffc82d5213001f67140b88064\transformed\savedstate-1.2.1\res
+com.example.tasksocial.test.app-startup-runtime-1.1.1-29 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ef1bf77c90813afedd607d113229c149\transformed\startup-runtime-1.1.1\res
+com.example.tasksocial.test.app-runtime-saveable-release-30 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\f0b3b1caafb8d8c9c2067e6a44f96914\transformed\runtime-saveable-release\res
+com.example.tasksocial.test.app-androidTest-31 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\generated\res\resValues\androidTest\debug
+com.example.tasksocial.test.app-mergeDebugAndroidTestResources-32 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.tasksocial.test.app-mergeDebugAndroidTestResources-33 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.tasksocial.test.app-merged_res-34 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\intermediates\merged_res\debugAndroidTest

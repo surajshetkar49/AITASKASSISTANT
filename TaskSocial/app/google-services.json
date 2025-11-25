@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "798445776533",
+    "firebase_url": "https://aitaskassistant-5154f-default-rtdb.firebaseio.com",
+    "project_id": "aitaskassistant-5154f",
+    "storage_bucket": "aitaskassistant-5154f.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:798445776533:android:438c5419370ab05625f59c",
+        "android_client_info": {
+          "package_name": "com.example.tasksocial"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "798445776533-39ieuvj9tqgq3711j1g9pl97o7s261ta.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.tasksocial",
+            "certificate_hash": "2e5724d5a526721e50fdc9d65e1ae47a372a326e"
+          }
+        },
+        {
+          "client_id": "798445776533-u8dk0ljid1jnbjrj3eef4mr3ln1ih7bo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC136lNkvVyJPsYjNjo8svP0Sv-0Pol9Ck"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "798445776533-u8dk0ljid1jnbjrj3eef4mr3ln1ih7bo.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

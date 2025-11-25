@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml:2:13-83
+INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml:2:13-83
+	package
+		INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml
+	xmlns:android
+		ADDED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml:2:23-81
+uses-sdk
+INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml reason: use-sdk injection requested
+INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml
+INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml
+	android:targetSdkVersion
+		INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml
+	android:minSdkVersion
+		INJECTED from D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\debug\tempAndroidManifest17296526450828532240.xml

@@ -1,0 +1,119 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="1080dp"
+    android:height="1920dp"
+    android:viewportWidth="1080"
+    android:viewportHeight="1920">
+    
+    <!-- Background gradient -->
+    <path android:fillColor="#0a0a1a"
+        android:pathData="M0,0L1080,0L1080,1920L0,1920Z"/>
+    
+    <!-- Night sky gradient -->
+    <path android:fillColor="#1a1a2e"
+        android:pathData="M0,0L1080,0L1080,800L0,800Z"/>
+    
+    <!-- Moon -->
+    <path android:fillColor="#f4f4f8"
+        android:pathData="M100,150m-40,0a40,40 0,1 1,80 0a40,40 0,1 1,-80 0"/>
+    
+    <!-- Stars -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M200,100L202,100L202,102L200,102Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M400,80L402,80L402,82L400,82Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M600,120L602,120L602,122L600,122Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M800,90L802,90L802,92L800,92Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M300,200L302,200L302,202L300,202Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M500,180L502,180L502,182L500,182Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M700,220L702,220L702,222L700,222Z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M900,160L902,160L902,162L900,162Z"/>
+    
+    <!-- Window frame -->
+    <path android:fillColor="#2c2c2c"
+        android:pathData="M800,100L1080,100L1080,600L800,600Z"/>
+    
+    <!-- City buildings silhouette -->
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M820,600L850,600L850,500L820,500Z"/>
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M870,600L900,600L900,450L870,450Z"/>
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M920,600L950,600L950,480L920,480Z"/>
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M970,600L1000,600L1000,520L970,520Z"/>
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M1020,600L1050,600L1050,460L1020,460Z"/>
+    
+    <!-- Room walls -->
+    <path android:fillColor="#16213e"
+        android:pathData="M0,800L1080,800L1080,1920L0,1920Z"/>
+    
+    <!-- Wooden desk -->
+    <path android:fillColor="#8B4513"
+        android:pathData="M0,1400L1080,1400L1080,1920L0,1920Z"/>
+    
+    <!-- Desk lamp -->
+    <path android:fillColor="#FFD700"
+        android:pathData="M700,1350m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0"/>
+    
+    <!-- Lamp light beam -->
+    <path android:fillColor="#40FFD700"
+        android:pathData="M600,1400L800,1400L750,1500L650,1500Z"/>
+    
+    <!-- Laptop -->
+    <path android:fillColor="#2c2c2c"
+        android:pathData="M100,1450L300,1450L300,1570L100,1570Z"/>
+    
+    <!-- Laptop screen -->
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M110,1460L290,1460L290,1560L110,1560Z"/>
+    
+    <!-- Books -->
+    <path android:fillColor="#8B4513"
+        android:pathData="M350,1480L390,1480L390,1540L350,1540Z"/>
+    <path android:fillColor="#A0522D"
+        android:pathData="M400,1480L440,1480L440,1540L400,1540Z"/>
+    <path android:fillColor="#8B4513"
+        android:pathData="M450,1480L490,1480L490,1540L450,1540Z"/>
+    
+    <!-- Smartphone with Pomodoro timer -->
+    <path android:fillColor="#2c2c2c"
+        android:pathData="M900,1450L960,1450L960,1570L900,1570Z"/>
+    
+    <!-- Phone screen -->
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M905,1455L955,1455L955,1565L905,1565Z"/>
+    
+    <!-- Pomodoro timer text -->
+    <path android:fillColor="#00ff88"
+        android:pathData="M920,1500L940,1500L940,1510L920,1510Z"/>
+    
+    <!-- Student figure (simplified) -->
+    <path android:fillColor="#FF8C00"
+        android:pathData="M500,1400L520,1400L520,1500L500,1500Z"/>
+    
+    <!-- Window curtains -->
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M800,100L820,100L820,600L800,600Z"/>
+    <path android:fillColor="#1a1a1a"
+        android:pathData="M1060,100L1080,100L1080,600L1060,600Z"/>
+    
+    <!-- Bookshelf -->
+    <path android:fillColor="#8B4513"
+        android:pathData="M50,800L150,800L150,1400L50,1400Z"/>
+    
+    <!-- Books on shelf -->
+    <path android:fillColor="#8B4513"
+        android:pathData="M60,900L140,900L140,950L60,950Z"/>
+    <path android:fillColor="#A0522D"
+        android:pathData="M60,960L140,960L140,1010L60,1010Z"/>
+    <path android:fillColor="#8B4513"
+        android:pathData="M60,1020L140,1020L140,1070L60,1070Z"/>
+    
+</vector> 

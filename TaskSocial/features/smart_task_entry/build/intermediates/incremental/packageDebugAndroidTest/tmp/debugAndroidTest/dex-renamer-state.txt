@@ -1,0 +1,19 @@
+#Tue Nov 25 09:59:40 IST 2025
+base.0=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\features\\smart_task_entry\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes.dex
+base.1=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\features\\smart_task_entry\\build\\intermediates\\dex\\debugAndroidTest\\mergeLibDexDebugAndroidTest\\4\\classes.dex
+base.2=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\features\\smart_task_entry\\build\\intermediates\\dex\\debugAndroidTest\\mergeLibDexDebugAndroidTest\\8\\classes.dex
+base.3=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\features\\smart_task_entry\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
+base.4=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\features\\smart_task_entry\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes2.dex
+base.5=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\features\\smart_task_entry\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes3.dex
+path.0=classes.dex
+path.1=4/classes.dex
+path.2=8/classes.dex
+path.3=0/classes.dex
+path.4=classes2.dex
+path.5=classes3.dex
+renamed.0=classes.dex
+renamed.1=classes2.dex
+renamed.2=classes3.dex
+renamed.3=classes4.dex
+renamed.4=classes5.dex
+renamed.5=classes6.dex
