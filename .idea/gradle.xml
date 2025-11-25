@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="GradleMigrationSettings" migrationVersion="1" />
+  <component name="GradleSettings">
+    <option name="linkedExternalProjectsSettings">
+      <GradleProjectSettings>
+        <option name="testRunner" value="CHOOSE_PER_TEST" />
+        <option name="externalProjectPath" value="$PROJECT_DIR$/TaskSocial" />
+        <option name="gradleJvm" value="#GRADLE_LOCAL_JAVA_HOME" />
+        <option name="modules">
+          <set>
+            <option value="$PROJECT_DIR$/TaskSocial" />
+            <option value="$PROJECT_DIR$/TaskSocial/app" />
+            <option value="$PROJECT_DIR$/TaskSocial/core" />
+            <option value="$PROJECT_DIR$/TaskSocial/core/auth" />
+            <option value="$PROJECT_DIR$/TaskSocial/core/config" />
+            <option value="$PROJECT_DIR$/TaskSocial/core/theme" />
+            <option value="$PROJECT_DIR$/TaskSocial/features" />
+            <option value="$PROJECT_DIR$/TaskSocial/features/smart_task_entry" />
+          </set>
+        </option>
+      </GradleProjectSettings>
+    </option>
+  </component>
+</project>
