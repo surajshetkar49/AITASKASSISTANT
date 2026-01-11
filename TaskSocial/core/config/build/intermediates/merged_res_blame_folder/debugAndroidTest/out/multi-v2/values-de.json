@@ -4,7 +4,7 @@
             "outputFile": "com.example.tasksocial.core.config.test.config-mergeDebugAndroidTestResources-6:/values-de/values-de.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Suraj Shetkar\\.gradle\\caches\\transforms-3\\e2895e05458f0657c3d1bdf79ccf0fc1\\transformed\\core-1.8.0\\res\\values-de\\values-de.xml",
+                    "source": "C:\\Users\\Suraj Shetkar\\.gradle\\caches\\transforms-3\\af29888b7ac952164203bbd5bac31448\\transformed\\core-1.8.0\\res\\values-de\\values-de.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

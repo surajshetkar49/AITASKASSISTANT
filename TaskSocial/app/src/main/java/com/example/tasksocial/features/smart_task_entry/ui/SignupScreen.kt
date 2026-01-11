@@ -181,7 +181,7 @@ fun SignupScreen(
                         val trimmedEmail = email.trim()
                         isEmailValid = Patterns.EMAIL_ADDRESS.matcher(trimmedEmail).matches()
                         if (isEmailValid) {
-                            viewModel.signupWithEmail(fullName, trimmedEmail, password, phone)
+                            viewModel.signupWithEmail(trimmedEmail, password, fullName, phone)
                         }
                     }
                 )

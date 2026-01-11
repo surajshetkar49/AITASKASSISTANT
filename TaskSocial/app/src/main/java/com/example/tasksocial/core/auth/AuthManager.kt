@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.util.Log
 import com.example.tasksocial.core.data.model.User
+import com.example.tasksocial.data.TaskDatabase
 
 object AuthManager {
     
@@ -14,10 +15,18 @@ object AuthManager {
     private const val KEY_USER_EMAIL = "user_email"
     private const val KEY_USER_PHONE = "user_phone"
     private const val KEY_IS_GUEST_MODE = "is_guest_mode"
+    private const val KEY_USER_BIO = "user_bio"
+    private const val KEY_ACADEMIC_COLLEGE = "academic_college"
+    private const val KEY_ACADEMIC_BRANCH = "academic_branch"
+    private const val KEY_ACADEMIC_SEMESTER = "academic_semester"
+    private const val KEY_ACADEMIC_ROLL_NUMBER = "academic_roll_number"
+    private const val KEY_ACADEMIC_GRADUATION_YEAR = "academic_graduation_year"
     
     private lateinit var prefs: SharedPreferences
-    
+    private lateinit var appContext: Context
+
     fun initialize(context: Context) {
+        appContext = context.applicationContext
         prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         Log.d("AuthManager", "Initialized with prefs: $PREFS_NAME")
     }
@@ -26,6 +35,10 @@ object AuthManager {
         if (!::prefs.isInitialized) {
             Log.e("AuthManager", "Cannot save user login - AuthManager not initialized!")
             return
+        }
+
+        if (!isGuestMode && isGuestMode()) {
+            clearGuestData()
         }
         
         Log.d("AuthManager", "Saving user login: ${user.name}, email: ${user.email}, guest: $isGuestMode")
@@ -114,9 +127,22 @@ object AuthManager {
     }
     
     fun logout() {
-        Log.d("AuthManager", "Logging out user")
+        val userId = getCurrentUser()?.id
+        Log.d("AuthManager", "Logging out user: $userId")
+
+        if (isGuestMode()) {
+            clearGuestData()
+        } else if (userId != null) {
+            TaskDatabase.closeDatabase(userId)
+        }
+
         val success = prefs.edit()
-            .clear()
+            .remove(KEY_IS_LOGGED_IN)
+            .remove(KEY_USER_ID)
+            .remove(KEY_USER_NAME)
+            .remove(KEY_USER_EMAIL)
+            .remove(KEY_USER_PHONE)
+            .remove(KEY_IS_GUEST_MODE)
             .commit()
         Log.d("AuthManager", "Logout completed: $success")
     }
@@ -124,8 +150,52 @@ object AuthManager {
     fun clearUserData() {
         logout()
     }
+
+    private fun clearGuestData() {
+        if (!::appContext.isInitialized) {
+            Log.e("AuthManager", "Cannot clear guest data - context not initialized!")
+            return
+        }
+        Log.d("AuthManager", "Clearing guest user database.")
+        TaskDatabase.deleteDatabase(appContext, "guest_user")
+    }
     
     // Debug function to check all stored values
+    fun saveProfileDetails(bio: String, academicDetails: com.example.tasksocial.core.data.model.AcademicDetails) {
+        val userId = getCurrentUser()?.id
+        if (userId == null) {
+            Log.e("AuthManager", "Cannot save profile details - user not logged in!")
+            return
+        }
+
+        prefs.edit()
+            .putString("${userId}_$KEY_USER_BIO", bio)
+            .putString("${userId}_$KEY_ACADEMIC_COLLEGE", academicDetails.college)
+            .putString("${userId}_$KEY_ACADEMIC_BRANCH", academicDetails.branch)
+            .putString("${userId}_$KEY_ACADEMIC_SEMESTER", academicDetails.semester)
+            .putString("${userId}_$KEY_ACADEMIC_ROLL_NUMBER", academicDetails.rollNumber)
+            .putString("${userId}_$KEY_ACADEMIC_GRADUATION_YEAR", academicDetails.graduationYear)
+            .apply()
+    }
+
+    fun getProfileDetails(): Pair<String, com.example.tasksocial.core.data.model.AcademicDetails> {
+        val userId = getCurrentUser()?.id
+        if (userId == null) {
+            Log.e("AuthManager", "Cannot get profile details - user not logged in!")
+            return Pair("", com.example.tasksocial.core.data.model.AcademicDetails())
+        }
+
+        val bio = prefs.getString("${userId}_$KEY_USER_BIO", "") ?: ""
+        val academicDetails = com.example.tasksocial.core.data.model.AcademicDetails(
+            college = prefs.getString("${userId}_$KEY_ACADEMIC_COLLEGE", "") ?: "",
+            branch = prefs.getString("${userId}_$KEY_ACADEMIC_BRANCH", "") ?: "",
+            semester = prefs.getString("${userId}_$KEY_ACADEMIC_SEMESTER", "") ?: "",
+            rollNumber = prefs.getString("${userId}_$KEY_ACADEMIC_ROLL_NUMBER", "") ?: "",
+            graduationYear = prefs.getString("${userId}_$KEY_ACADEMIC_GRADUATION_YEAR", "") ?: ""
+        )
+        return Pair(bio, academicDetails)
+    }
+
     fun debugAuthState() {
         if (!::prefs.isInitialized) {
             Log.e("AuthManager", "DEBUG: AuthManager not initialized!")

@@ -15,32 +15,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.tasksocial.features.task_panel.data.TaskPanelViewType
-import java.time.LocalDate
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TaskPanelScreen(
     onBackClick: () -> Unit = {},
-    viewModel: TaskPanelViewModel = viewModel()
+    viewModel: TaskPanelViewModel = hiltViewModel()
 ) {
-    val uiState = viewModel.uiState.collectAsState()
-    val state = uiState.value
-    
+    val uiState by viewModel.uiState.collectAsState()
     var showAddTaskBottomSheet by remember { mutableStateOf(false) }
-    
-    // Animation states
-    val fadeInAnimation by animateFloatAsState(
-        targetValue = 1f,
-        animationSpec = tween(500),
-        label = "fadeIn"
-    )
-    
+
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { 
+                title = {
                     Text(
                         text = "Task Panel",
                         style = MaterialTheme.typography.headlineSmall,
@@ -56,483 +49,110 @@ fun TaskPanelScreen(
                     }
                 },
                 actions = {
-                    IconButton(onClick = { viewModel.toggleFilterDialog() }) {
-                        Icon(
-                            imageVector = Icons.Default.FilterList,
-                            contentDescription = "Filter"
-                        )
+                    IconButton(onClick = { /* TODO: Implement search */ }) {
+                        Icon(imageVector = Icons.Default.Search, contentDescription = "Search")
                     }
-                    IconButton(onClick = { viewModel.toggleStatsDialog() }) {
-                        Icon(
-                            imageVector = Icons.Default.Analytics,
-                            contentDescription = "Statistics"
-                        )
+                    IconButton(onClick = { viewModel.toggleFilterDialog() }) {
+                        Icon(imageVector = Icons.Default.FilterList, contentDescription = "Filter")
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.surface
                 )
             )
+        },
+        floatingActionButton = {
+            FloatingActionButton(onClick = { showAddTaskBottomSheet = true }) {
+                Icon(imageVector = Icons.Default.Add, contentDescription = "Add Task")
+            }
         }
     ) { paddingValues ->
-        if (state.isLoading) {
-            LoadingScreen(paddingValues)
-        } else {
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .background(MaterialTheme.colorScheme.background)
+                .padding(paddingValues)
+                .padding(horizontal = 16.dp)
+        ) {
+            Spacer(modifier = Modifier.height(16.dp))
+
+            ViewTypeSelector(
+                currentViewType = uiState.currentViewType,
+                onViewTypeChange = { viewModel.changeViewType(it) },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            DateNavigationHeader(
+                currentDate = uiState.selectedDate,
+                viewType = uiState.currentViewType,
+                onPreviousClick = { viewModel.navigateToPrevious() },
+                onNextClick = { viewModel.navigateToNext() },
+                onDateClick = { viewModel.toggleDatePicker() },
+                modifier = Modifier.fillMaxWidth()
+            )
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            uiState.dayTaskData?.let {
+                TaskSummaryCard(
+                    summary = it.summary,
+                    period = "Today's"
+                )
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(MaterialTheme.colorScheme.background)
-                    .padding(paddingValues)
-                    .padding(horizontal = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(16.dp)
+                verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                item {
-                    // View Type Selector
-                    ViewTypeSelector(
-                        currentViewType = state.currentViewType,
-                        onViewTypeChange = { viewModel.changeViewType(it) }
+                items(uiState.filteredTasks) { task ->
+                    TaskListItem(
+                        task = task,
+                        onTaskClick = { task -> viewModel.selectTask(task) },
+                        onToggleCompletion = { taskId -> viewModel.toggleTaskCompletion(taskId) }
                     )
-                }
-                
-                item {
-                    // Date Navigation Header
-                    DateNavigationHeader(
-                        currentDate = state.selectedDate,
-                        viewType = state.currentViewType,
-                        onPreviousClick = {
-                            when (state.currentViewType) {
-                                TaskPanelViewType.DAY -> viewModel.setSelectedDate(state.selectedDate.minusDays(1))
-                                TaskPanelViewType.WEEK -> viewModel.setSelectedWeek(state.selectedWeekStart.minusWeeks(1))
-                                TaskPanelViewType.YEAR -> viewModel.setSelectedYear(state.selectedYear - 1)
-                            }
-                        },
-                        onNextClick = {
-                            when (state.currentViewType) {
-                                TaskPanelViewType.DAY -> viewModel.setSelectedDate(state.selectedDate.plusDays(1))
-                                TaskPanelViewType.WEEK -> viewModel.setSelectedWeek(state.selectedWeekStart.plusWeeks(1))
-                                TaskPanelViewType.YEAR -> viewModel.setSelectedYear(state.selectedYear + 1)
-                            }
-                        },
-                        onDateClick = { viewModel.toggleDatePicker() }
-                    )
-                }
-                
-                item {
-                    // Task Summary
-                    TaskSummaryCard(
-                        summary = state.currentSummary,
-                        period = state.currentViewType.displayName
-                    )
-                }
-                
-                item {
-                    // Category Breakdown
-                    if (state.currentSummary.categoryBreakdown.isNotEmpty()) {
-                        CategoryBreakdownCard(
-                            categoryBreakdown = state.currentSummary.categoryBreakdown
-                        )
-                    }
-                }
-                
-                
-                // View-specific content
-                when (state.currentViewType) {
-                    TaskPanelViewType.DAY -> {
-                        item {
-                            DayViewContent(
-                                state = state,
-                                onTaskClick = { viewModel.selectTask(it) },
-                                onToggleCompletion = { viewModel.toggleTaskCompletion(it) },
-                                onAddTaskClick = { showAddTaskBottomSheet = true }
-                            )
-                        }
-                    }
-                    TaskPanelViewType.WEEK -> {
-                        item {
-                            WeekViewContent(
-                                state = state,
-                                onTaskClick = { viewModel.selectTask(it) },
-                                onToggleCompletion = { viewModel.toggleTaskCompletion(it) },
-                                onAddTaskClick = { showAddTaskBottomSheet = true }
-                            )
-                        }
-                    }
-                    TaskPanelViewType.YEAR -> {
-                        item {
-                            YearViewContent(
-                                state = state,
-                                onTaskClick = { viewModel.selectTask(it) },
-                                onToggleCompletion = { viewModel.toggleTaskCompletion(it) },
-                                onAddTaskClick = { showAddTaskBottomSheet = true }
-                            )
-                        }
-                    }
                 }
             }
         }
-        
-        // Dialogs and overlays
-        if (state.showFilterDialog) {
-            FilterDialog(
-                filter = state.filter,
-                onDismiss = { viewModel.toggleFilterDialog() },
-                onFilterChange = { viewModel.updateFilter(it) }
-            )
-        }
-        
-        if (state.showStatsDialog && state.analytics != null) {
-            StatsDialog(
-                analytics = state.analytics,
-                onDismiss = { viewModel.toggleStatsDialog() }
-            )
-        }
-        
-        if (state.showTaskDetails && state.selectedTask != null) {
-            TaskDetailsDialog(
-                task = state.selectedTask,
-                onDismiss = { viewModel.closeTaskDetails() },
-                onToggleCompletion = { viewModel.toggleTaskCompletion(it) }
-            )
-        }
-        
-        if (state.showDatePicker) {
-            DatePickerDialog(
-                currentDate = state.selectedDate,
-                onDateSelected = { 
-                    viewModel.setSelectedDate(it)
-                    viewModel.toggleDatePicker()
-                },
-                onDismiss = { viewModel.toggleDatePicker() }
-            )
-        }
-        
+
         if (showAddTaskBottomSheet) {
             AddTaskBottomSheet(
                 isVisible = true,
                 onDismiss = { showAddTaskBottomSheet = false },
-                onSaveTask = { title, description, category, priority, dueDate, duration ->
-                    viewModel.addNewTask(
-                        title = title,
-                        description = description,
-                        category = category,
-                        priority = priority,
-                        dueDate = dueDate,
-                        estimatedDuration = duration
-                    )
-                    showAddTaskBottomSheet = false // Close the bottom sheet after saving
+                onSaveTask = {
+                    title, description, category, priority, dueDate, duration ->
+                        viewModel.addNewTask(title, description, category, priority, dueDate, duration)
                 }
             )
         }
-    }
-}
 
-@Composable
-private fun LoadingScreen(paddingValues: PaddingValues) {
-    Box(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(paddingValues),
-        contentAlignment = Alignment.Center
-    ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            CircularProgressIndicator(
-                color = MaterialTheme.colorScheme.primary,
-                modifier = Modifier.size(48.dp)
-            )
-            Spacer(modifier = Modifier.height(16.dp))
-            Text(
-                text = "Loading tasks...",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onBackground
+        if (uiState.showFilterDialog) {
+            FilterDialog(
+                filter = uiState.filter,
+                onDismiss = { viewModel.toggleFilterDialog() },
+                onFilterChange = { viewModel.updateFilter(it) }
             )
         }
-    }
-}
 
-@Composable
-private fun SearchBar(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    placeholder: String,
-    modifier: Modifier = Modifier
-) {
-    OutlinedTextField(
-        value = query,
-        onValueChange = onQueryChange,
-        placeholder = { Text(placeholder) },
-        leadingIcon = {
-            Icon(
-                imageVector = Icons.Default.Search,
-                contentDescription = "Search"
-            )
-        },
-        trailingIcon = {
-            if (query.isNotEmpty()) {
-                IconButton(onClick = { onQueryChange("") }) {
-                    Icon(
-                        imageVector = Icons.Default.Clear,
-                        contentDescription = "Clear"
-                    )
-                }
-            }
-        },
-        modifier = modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(16.dp),
-        singleLine = true
-    )
-}
-
-@Composable
-private fun DayViewContent(
-    state: TaskPanelUiState,
-    onTaskClick: (com.example.tasksocial.features.calendar.data.CalendarTask) -> Unit,
-    onToggleCompletion: (String) -> Unit,
-    onAddTaskClick: () -> Unit
-) {
-    if (state.filteredTasks.isEmpty()) {
-        EmptyTasksMessage(
-            viewType = TaskPanelViewType.DAY,
-            onAddTaskClick = onAddTaskClick
-        )
-    } else {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-            Text(
-                text = "Tasks (${state.filteredTasks.size})",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            
-            state.filteredTasks.forEach { task ->
-                TaskListItem(
-                    task = task,
-                    onTaskClick = onTaskClick,
-                    onToggleCompletion = onToggleCompletion
-                )
-            }
-            
-            Spacer(modifier = Modifier.height(16.dp))
-            
-            AddTaskButton(
-                onAddTaskClick = onAddTaskClick,
-                modifier = Modifier.padding(vertical = 8.dp)
+        uiState.selectedTask?.let { task ->
+            TaskDetailsDialog(
+                task = task,
+                onDismiss = { viewModel.closeTaskDetails() },
+                onToggleCompletion = { viewModel.toggleTaskCompletion(task.id) }
             )
         }
-    }
-}
 
-@Composable
-private fun WeekViewContent(
-    state: TaskPanelUiState,
-    onTaskClick: (com.example.tasksocial.features.calendar.data.CalendarTask) -> Unit,
-    onToggleCompletion: (String) -> Unit,
-    onAddTaskClick: () -> Unit
-) {
-    val weekData = state.weekTaskData
-    
-    if (weekData != null) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                text = "Weekly Tasks",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground
+        if (uiState.showDatePicker) {
+            DatePickerDialog(
+                currentDate = uiState.selectedDate,
+                onDateSelected = { 
+                    viewModel.setSelectedDate(it)
+                    viewModel.toggleDatePicker() 
+                },
+                onDismiss = { viewModel.toggleDatePicker() }
             )
-            
-            weekData.dailyData.forEach { dayData ->
-                if (dayData.tasks.isNotEmpty()) {
-                    WeekDayCard(
-                        dayData = dayData,
-                        onTaskClick = onTaskClick,
-                        onToggleCompletion = onToggleCompletion
-                    )
-                }
-            }
-            
-            if (state.filteredTasks.isEmpty()) {
-                EmptyTasksMessage(
-                    viewType = TaskPanelViewType.WEEK,
-                    onAddTaskClick = onAddTaskClick
-                )
-            } else {
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                AddTaskButton(
-                    onAddTaskClick = onAddTaskClick,
-                    modifier = Modifier.padding(vertical = 8.dp)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun YearViewContent(
-    state: TaskPanelUiState,
-    onTaskClick: (com.example.tasksocial.features.calendar.data.CalendarTask) -> Unit,
-    onToggleCompletion: (String) -> Unit,
-    onAddTaskClick: () -> Unit
-) {
-    val yearData = state.yearTaskData
-    
-    if (yearData != null) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-            Text(
-                text = "Yearly Overview",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                color = MaterialTheme.colorScheme.onBackground
-            )
-            
-            yearData.monthlyData.forEach { monthData ->
-                if (monthData.tasks.isNotEmpty()) {
-                    YearMonthCard(
-                        monthData = monthData,
-                        onTaskClick = onTaskClick,
-                        onToggleCompletion = onToggleCompletion
-                    )
-                }
-            }
-            
-            if (state.filteredTasks.isEmpty()) {
-                EmptyTasksMessage(
-                    viewType = TaskPanelViewType.YEAR,
-                    onAddTaskClick = onAddTaskClick
-                )
-            } else {
-                Spacer(modifier = Modifier.height(16.dp))
-                
-                AddTaskButton(
-                    onAddTaskClick = onAddTaskClick,
-                    modifier = Modifier.padding(vertical = 8.dp)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun WeekDayCard(
-    dayData: com.example.tasksocial.features.task_panel.data.DayTaskData,
-    onTaskClick: (com.example.tasksocial.features.calendar.data.CalendarTask) -> Unit,
-    onToggleCompletion: (String) -> Unit
-) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = dayData.date.format(java.time.format.DateTimeFormatter.ofPattern("EEEE, MMM dd")),
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                
-                Text(
-                    text = "${dayData.summary.completedTasks}/${dayData.summary.totalTasks}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            
-            dayData.tasks.take(3).forEach { task ->
-                TaskListItem(
-                    task = task,
-                    onTaskClick = onTaskClick,
-                    onToggleCompletion = onToggleCompletion,
-                    modifier = Modifier.padding(vertical = 2.dp)
-                )
-            }
-            
-            if (dayData.tasks.size > 3) {
-                Text(
-                    text = "... and ${dayData.tasks.size - 3} more tasks",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 4.dp)
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun YearMonthCard(
-    monthData: com.example.tasksocial.features.task_panel.data.MonthTaskData,
-    onTaskClick: (com.example.tasksocial.features.calendar.data.CalendarTask) -> Unit,
-    onToggleCompletion: (String) -> Unit
-) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.surface
-        ),
-        shape = RoundedCornerShape(12.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
-    ) {
-        Column(
-            modifier = Modifier.padding(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = monthData.monthName,
-                    style = MaterialTheme.typography.titleSmall,
-                    fontWeight = FontWeight.SemiBold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                
-                Text(
-                    text = "${monthData.summary.completedTasks}/${monthData.summary.totalTasks}",
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.primary
-                )
-            }
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            
-            // Progress bar for the month
-            LinearProgressIndicator(
-                progress = monthData.summary.completionRate,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(6.dp),
-                color = MaterialTheme.colorScheme.primary,
-                trackColor = MaterialTheme.colorScheme.surfaceVariant
-            )
-            
-            Spacer(modifier = Modifier.height(8.dp))
-            
-            // Category breakdown for the month
-            if (monthData.summary.categoryBreakdown.isNotEmpty()) {
-                CategoryBreakdownCard(
-                    categoryBreakdown = monthData.summary.categoryBreakdown
-                )
-            }
         }
     }
 }
