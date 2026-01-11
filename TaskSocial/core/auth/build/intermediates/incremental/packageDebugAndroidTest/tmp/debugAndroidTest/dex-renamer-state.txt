@@ -1,7 +1,7 @@
-#Tue Nov 25 09:59:36 IST 2025
-base.0=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\core\\auth\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes.dex
-base.1=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\core\\auth\\build\\intermediates\\dex\\debugAndroidTest\\mergeLibDexDebugAndroidTest\\4\\classes.dex
-base.2=D\:\\TaskSocial\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial (3)\\TaskSocial\\core\\auth\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
+#Mon Dec 29 17:20:27 IST 2025
+base.0=D\:\\TaskSocial\\TaskSocial\\core\\auth\\build\\intermediates\\dex\\debugAndroidTest\\mergeExtDexDebugAndroidTest\\classes.dex
+base.1=D\:\\TaskSocial\\TaskSocial\\core\\auth\\build\\intermediates\\dex\\debugAndroidTest\\mergeLibDexDebugAndroidTest\\4\\classes.dex
+base.2=D\:\\TaskSocial\\TaskSocial\\core\\auth\\build\\intermediates\\dex\\debugAndroidTest\\mergeProjectDexDebugAndroidTest\\0\\classes.dex
 path.0=classes.dex
 path.1=4/classes.dex
 path.2=0/classes.dex

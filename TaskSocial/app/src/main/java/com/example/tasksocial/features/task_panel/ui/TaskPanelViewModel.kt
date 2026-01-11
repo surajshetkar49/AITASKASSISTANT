@@ -6,15 +6,23 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import com.example.tasksocial.features.calendar.data.*
-import com.example.tasksocial.features.task_panel.data.*
+import com.example.tasksocial.data.Task
+import com.example.tasksocial.features.task_panel.data.TaskRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.collect
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
+import java.time.ZoneOffset
 import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
+import javax.inject.Inject
 import kotlin.random.Random
 
-class TaskPanelViewModel : ViewModel() {
+@HiltViewModel
+class TaskPanelViewModel @Inject constructor(
+    private val taskRepository: TaskRepository
+) : ViewModel() {
     
     private val _uiState = MutableStateFlow(TaskPanelUiState())
     val uiState: StateFlow<TaskPanelUiState> = _uiState.asStateFlow()
@@ -22,9 +30,14 @@ class TaskPanelViewModel : ViewModel() {
     private val _allTasks = mutableListOf<CalendarTask>()
     
     init {
-        // Start with an empty task list
-        loadAllSummaries()
-        loadInitialData()
+        viewModelScope.launch {
+            taskRepository.getAllTasks().collect { tasks ->
+                _allTasks.clear()
+                _allTasks.addAll(tasks.map { it.toCalendarTask() })
+                loadAllSummaries()
+                loadInitialData()
+            }
+        }
     }
     
     private fun loadInitialData() {
@@ -39,6 +52,7 @@ class TaskPanelViewModel : ViewModel() {
                 TaskPanelViewType.DAY -> loadDayData(_uiState.value.selectedDate, userTasks)
                 TaskPanelViewType.WEEK -> loadWeekData(_uiState.value.selectedWeekStart, userTasks)
                 TaskPanelViewType.YEAR -> loadYearData(_uiState.value.selectedYear, userTasks)
+                else -> {}
             }
             
             _uiState.value = _uiState.value.copy(isLoading = false)
@@ -71,6 +85,24 @@ class TaskPanelViewModel : ViewModel() {
         _uiState.value = _uiState.value.copy(selectedYear = year)
         if (_uiState.value.currentViewType == TaskPanelViewType.YEAR) {
             loadInitialData()
+        }
+    }
+
+    fun navigateToPrevious() {
+        when (_uiState.value.currentViewType) {
+            TaskPanelViewType.DAY -> setSelectedDate(_uiState.value.selectedDate.minusDays(1))
+            TaskPanelViewType.WEEK -> setSelectedWeek(_uiState.value.selectedWeekStart.minusWeeks(1))
+            TaskPanelViewType.YEAR -> setSelectedYear(_uiState.value.selectedYear - 1)
+            else -> {}
+        }
+    }
+
+    fun navigateToNext() {
+        when (_uiState.value.currentViewType) {
+            TaskPanelViewType.DAY -> setSelectedDate(_uiState.value.selectedDate.plusDays(1))
+            TaskPanelViewType.WEEK -> setSelectedWeek(_uiState.value.selectedWeekStart.plusWeeks(1))
+            TaskPanelViewType.YEAR -> setSelectedYear(_uiState.value.selectedYear + 1)
+            else -> {}
         }
     }
     
@@ -112,19 +144,15 @@ class TaskPanelViewModel : ViewModel() {
     
     fun toggleTaskCompletion(taskId: String) {
         viewModelScope.launch {
-            // Update the task in our master list
-            val taskIndex = _allTasks.indexOfFirst { it.id == taskId }
-            if (taskIndex != -1) {
-                val task = _allTasks[taskIndex]
-                val newStatus = if (task.status == TaskStatus.COMPLETED) TaskStatus.PENDING else TaskStatus.COMPLETED
-                _allTasks[taskIndex] = task.copy(
+            val calendarTask = _allTasks.find { it.id == taskId }
+            calendarTask?.let {
+                val newStatus = if (it.status == TaskStatus.COMPLETED) TaskStatus.PENDING else TaskStatus.COMPLETED
+                val updatedCalendarTask = it.copy(
                     status = newStatus,
                     completedAt = if (newStatus == TaskStatus.COMPLETED) LocalDateTime.now() else null
                 )
+                taskRepository.update(updatedCalendarTask.toTask())
             }
-
-            updateTasksInCurrentView(_allTasks)
-            applyFilters()
         }
     }
     
@@ -133,6 +161,7 @@ class TaskPanelViewModel : ViewModel() {
             TaskPanelViewType.DAY -> _uiState.value.dayTaskData?.tasks ?: emptyList()
             TaskPanelViewType.WEEK -> _uiState.value.weekTaskData?.dailyData?.flatMap { it.tasks } ?: emptyList()
             TaskPanelViewType.YEAR -> _uiState.value.yearTaskData?.monthlyData?.flatMap { it.tasks } ?: emptyList()
+            else -> emptyList()
         }
     }
     
@@ -145,47 +174,25 @@ class TaskPanelViewModel : ViewModel() {
         estimatedDuration: Int?
     ) {
         viewModelScope.launch {
-            try {
-                // Input validation
-                if (title.isBlank()) {
-                    // In a real app, you might want to show an error message to the user
-                    return@launch
-                }
-
-                val newTask = CalendarTask(
-                    id = "task_${System.currentTimeMillis()}",
-                    title = title.trim(),
-                    description = description.trim(),
-                    category = category,
-                    priority = priority,
-                    dueDate = dueDate,
-                    status = TaskStatus.PENDING,
-                    createdAt = LocalDateTime.now(),
-                    tags = emptyList(),
-                    completedAt = null,
-                    estimatedDuration = estimatedDuration
-                )
-                
-                // Add the new task to our master list
-                _allTasks.add(newTask)
-                
-                // Update the UI with the new task
-                updateTasksInCurrentView(_allTasks)
-                
-                // Force refresh the current view
-                refreshCurrentView()
-                
-                // Update the summary
-                loadAllSummaries()
-                
-                // Log success (you can remove this in production)
-                println("Task added successfully: ${newTask.title}")
-                
-            } catch (e: Exception) {
-                // Log the error (in a real app, you might want to show an error message to the user)
-                println("Error adding task: ${e.message}")
-                e.printStackTrace()
+            if (title.isBlank()) {
+                return@launch
             }
+
+            val newCalendarTask = CalendarTask(
+                id = "task_${System.currentTimeMillis()}",
+                title = title.trim(),
+                description = description.trim(),
+                category = category,
+                priority = priority,
+                dueDate = dueDate,
+                status = TaskStatus.PENDING,
+                createdAt = LocalDateTime.now(),
+                tags = emptyList(),
+                completedAt = null,
+                estimatedDuration = estimatedDuration
+            )
+            
+            taskRepository.insert(newCalendarTask.toTask(isNewTask = true))
         }
     }
     
@@ -194,6 +201,7 @@ class TaskPanelViewModel : ViewModel() {
             TaskPanelViewType.DAY -> loadDayData(_uiState.value.selectedDate, _allTasks)
             TaskPanelViewType.WEEK -> loadWeekData(_uiState.value.selectedWeekStart, _allTasks)
             TaskPanelViewType.YEAR -> loadYearData(_uiState.value.selectedYear, _allTasks)
+            else -> {}
         }
     }
     
@@ -245,6 +253,7 @@ class TaskPanelViewModel : ViewModel() {
                     currentSummary = yearSummary
                 )
             }
+            else -> {}
         }
     }
     
@@ -454,6 +463,30 @@ class TaskPanelViewModel : ViewModel() {
         return streak
     }
 
-    // No default tasks - tasks will be added by the user
-    
+    private fun Task.toCalendarTask(): CalendarTask {
+        return CalendarTask(
+            id = this.firestoreId ?: this.id.toString(),
+            title = this.title,
+            description = this.description,
+            category = TaskCategory.PERSONAL, // Default value, as it's not in the Task entity
+            priority = TaskPriority.values().find { it.level == this.priority } ?: TaskPriority.MEDIUM,
+            status = if (this.status == 1) TaskStatus.COMPLETED else TaskStatus.PENDING,
+            dueDate = LocalDate.ofEpochDay(this.dueDate),
+            createdAt = LocalDateTime.ofEpochSecond(this.updatedAt, 0, ZoneOffset.UTC)
+        )
+    }
+
+    private fun CalendarTask.toTask(isNewTask: Boolean = false): Task {
+        return Task(
+            id = if (isNewTask) 0 else this.id.toIntOrNull() ?: 0,
+            title = this.title,
+            description = this.description,
+            priority = this.priority.level,
+            dueDate = this.dueDate.toEpochDay(),
+            status = if (this.status == TaskStatus.COMPLETED) 1 else 0,
+            updatedAt = System.currentTimeMillis(),
+            isSynced = false,
+            firestoreId = if (isNewTask) null else this.id
+        )
+    }
 }

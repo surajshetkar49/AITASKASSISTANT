@@ -20,8 +20,8 @@ object NetworkModule {
         .build()
     
     private fun getBaseUrl(): String {
-        // TODO: Replace with your actual backend URL or a robust configuration solution
-        return "https://api.example.com/"
+        // This URL is for connecting to a backend running on the host machine from the Android emulator.
+        return "http://10.0.2.2:3000/"
     }
     
     private val retrofit = Retrofit.Builder()

@@ -21,7 +21,7 @@ class AuthRepository(
     suspend fun signupWithEmail(email: String, password: String, name: String, phone: String): Result<SignupResponse> {
         return try {
             // Create Firebase user with email/password
-            val result = firebaseAuth.createUserWithEmailAndPassword(email, password).await()
+                        val result = firebaseAuth.createUserWithEmailAndPassword(email, password).await()
             val user = result.user
             
             if (user != null) {
@@ -43,20 +43,9 @@ class AuthRepository(
                     val response = apiService.signup(signupRequest)
                     Result.success(response)
                 } catch (backendException: Exception) {
-                    // Firebase user created successfully, but backend failed
-                    // Still return success since user can login
-                    val successResponse = SignupResponse(
-                        success = true,
-                        message = "Account created successfully",
-                        user = User(
-                            id = user.uid,
-                            name = name,
-                            email = email,
-                            phone = phone
-                        ),
-                        error = null
-                    )
-                    Result.success(successResponse)
+                    // Firebase user was created, but the backend signup failed.
+                    // Propagate the exception to be handled by the ViewModel.
+                    Result.failure(backendException)
                 }
             } else {
                 Result.failure(Exception("Failed to create Firebase user"))

@@ -6,9 +6,15 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import com.example.tasksocial.core.data.model.*
 import com.example.tasksocial.core.auth.AuthManager
+import com.example.tasksocial.core.data.repository.stats.StatsRepository
 import com.example.tasksocial.core.theme.ThemeManager
+import dagger.hilt.android.lifecycle.HiltViewModel
+import javax.inject.Inject
 
-class ProfileViewModel : ViewModel() {
+@HiltViewModel
+class ProfileViewModel @Inject constructor(
+    private val statsRepository: StatsRepository
+) : ViewModel() {
     
     var userProfile by mutableStateOf<UserProfile?>(null)
         private set
@@ -44,14 +50,15 @@ class ProfileViewModel : ViewModel() {
             val currentUser = AuthManager.getCurrentUser()
             android.util.Log.d("ProfileViewModel", "Retrieved user: ${currentUser?.name}")
             
-            if (currentUser != null) {
+                        if (currentUser != null) {
+                val (bio, academicDetails) = AuthManager.getProfileDetails()
                 // Create profile with real user data
                 userProfile = UserProfile(
                     user = currentUser,
                     profilePictureUrl = null,
-                    bio = "",
-                    academicDetails = AcademicDetails(),
-                    productivityStats = ProductivityStats(),
+                    bio = bio,
+                    academicDetails = academicDetails,
+                    productivityStats = statsRepository.getProductivityStats(),
                     achievements = emptyList(),
                     preferences = UserPreferences(
                         isDarkMode = ThemeManager.isDarkMode,
@@ -62,7 +69,7 @@ class ProfileViewModel : ViewModel() {
                         weeklyReports = true
                     )
                 )
-                
+
                 editableBio = userProfile?.bio ?: ""
                 editableAcademicDetails = userProfile?.academicDetails ?: AcademicDetails()
                 android.util.Log.d("ProfileViewModel", "Profile created successfully for user: ${currentUser.name}")
@@ -155,12 +162,13 @@ class ProfileViewModel : ViewModel() {
         editableAcademicDetails = details
     }
     
-    fun saveProfile() {
+        fun saveProfile() {
         isLoading = true
         userProfile = userProfile?.copy(
             bio = editableBio,
             academicDetails = editableAcademicDetails
         )
+        AuthManager.saveProfileDetails(editableBio, editableAcademicDetails)
         isEditing = false
         isLoading = false
     }

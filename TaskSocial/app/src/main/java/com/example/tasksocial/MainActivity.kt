@@ -19,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.scale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -36,8 +37,19 @@ import com.example.tasksocial.features.task_panel.ui.TaskPanelScreen
 import com.example.tasksocial.ui.theme.TaskSocialTheme
 import com.example.tasksocial.core.auth.AuthManager
 import com.example.tasksocial.core.theme.ThemeManager
+import dagger.hilt.android.AndroidEntryPoint
+import androidx.core.app.ActivityCompat
+import androidx.core.content.ContextCompat
+import android.Manifest
+import android.app.Activity
+import android.content.Intent
+import android.content.pm.PackageManager
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    private val REQUEST_CODE_PERMISSIONS = 10
+    private val REQUIRED_PERMISSIONS = arrayOf(Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE)
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
@@ -52,7 +64,15 @@ class MainActivity : ComponentActivity() {
         // Debug initialization
         Log.d("MainActivity", "=== APP STARTUP ===")
         Log.d("MainActivity", "AuthManager initialized, checking initial state...")
-        AuthManager.debugAuthState()
+                AuthManager.debugAuthState()
+
+        if (!allPermissionsGranted()) {
+            ActivityCompat.requestPermissions(
+                this,
+                REQUIRED_PERMISSIONS,
+                REQUEST_CODE_PERMISSIONS
+            )
+        }
         
         setContent {
             // Observe theme changes from ThemeManager
@@ -64,6 +84,16 @@ class MainActivity : ComponentActivity() {
                 var phoneNumber by remember { mutableStateOf("") }
                 var isGuestMode by remember { mutableStateOf(false) }
                 var currentUser by remember { mutableStateOf<com.example.tasksocial.core.data.model.User?>(null) }
+
+                val activity = (LocalContext.current as? Activity)
+                val onAuthChange: () -> Unit = {
+                    activity?.let {
+                        val intent = Intent(it, MainActivity::class.java)
+                        intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+                        it.startActivity(intent)
+                        it.finish()
+                    }
+                }
                 
                 // Navigation helper functions
                 fun navigateToScreen(screen: String) {
@@ -147,11 +177,8 @@ class MainActivity : ComponentActivity() {
                         SignupScreen(
                             onSignupSuccess = { user ->
                                 if (user != null) {
-                                    Log.d("MainActivity", "Signup success, saving user: ${user.name}")
-                                    isGuestMode = false
-                                    // Get the latest user data from AuthManager to ensure consistency
-                                    currentUser = AuthManager.getCurrentUser() ?: user
-                                    navigateToScreen("dashboard")
+                                    Log.d("MainActivity", "Signup success, restarting activity")
+                                    onAuthChange()
                                 } else {
                                     Log.d("MainActivity", "Signup cancelled, returning to landing")
                                     navigateBack()
@@ -162,11 +189,8 @@ class MainActivity : ComponentActivity() {
                     "login" -> {
                         LoginScreen(
                             onLoginSuccess = { user ->
-                                Log.d("MainActivity", "Login success, saving user: ${user?.name}")
-                                isGuestMode = false
-                                // Get the latest user data from AuthManager to ensure consistency
-                                currentUser = AuthManager.getCurrentUser() ?: user
-                                navigateToScreen("dashboard")
+                                Log.d("MainActivity", "Login success, restarting activity")
+                                onAuthChange()
                             },
                             onBackToLanding = {
                                 navigateBack()
@@ -195,10 +219,7 @@ class MainActivity : ComponentActivity() {
                             },
                             onLogout = {
                                 AuthManager.logout()
-                                isGuestMode = false
-                                currentUser = null
-                                navigationStack = emptyList()
-                                currentScreen = "landing"
+                                onAuthChange()
                             },
                             onSignUpClick = { navigateToScreen("signup") },
                             isGuestMode = isGuestMode,
@@ -220,10 +241,7 @@ class MainActivity : ComponentActivity() {
                             onBackClick = { navigateBack() },
                             onLogout = {
                                 AuthManager.logout()
-                                isGuestMode = false
-                                currentUser = null
-                                navigationStack = emptyList()
-                                currentScreen = "landing"
+                                onAuthChange()
                             },
                             onSignUpClick = {
                                 navigationStack = navigationStack + currentScreen
@@ -251,6 +269,28 @@ class MainActivity : ComponentActivity() {
                         )
                     }
                 }
+            }
+        }
+    }
+
+    private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
+        ContextCompat.checkSelfPermission(
+            baseContext, it) == PackageManager.PERMISSION_GRANTED
+    }
+
+    override fun onRequestPermissionsResult(
+        requestCode: Int,
+        permissions: Array<String>,
+        grantResults: IntArray
+    ) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults)
+        if (requestCode == REQUEST_CODE_PERMISSIONS) {
+            if (allPermissionsGranted()) {
+                // Permissions granted. You can now proceed with storage-related operations.
+                Log.d("MainActivity", "All permissions granted.")
+            } else {
+                // Permissions not granted. Handle this case, e.g., show a message to the user.
+                Log.d("MainActivity", "Permissions not granted.")
             }
         }
     }

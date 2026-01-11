@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.tasksocial.app-mergeDebugResources-75:/values-v23/values-v23.xml",
+            "outputFile": "com.example.tasksocial.app-mergeDebugResources-79:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\Suraj Shetkar\\.gradle\\caches\\transforms-3\\c55f0bf05d1d91a16e5a22684c06005c\\transformed\\work-runtime-2.8.1\\res\\values-v23\\values-v23.xml",
+                    "source": "C:\\Users\\Suraj Shetkar\\.gradle\\caches\\transforms-3\\3a0abe142da9b156943e849cf13d931a\\transformed\\work-runtime-2.8.1\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
