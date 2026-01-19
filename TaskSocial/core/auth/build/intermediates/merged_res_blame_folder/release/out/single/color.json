@@ -1,0 +1,14 @@
+[
+    {
+        "merged": "com.example.tasksocial.core.auth-merged_res-12:/color/common_google_signin_btn_tint.xml",
+        "source": "com.example.tasksocial.core.auth-play-services-base-18.0.1-5:/color/common_google_signin_btn_tint.xml"
+    },
+    {
+        "merged": "com.example.tasksocial.core.auth-merged_res-12:/color/common_google_signin_btn_text_light.xml",
+        "source": "com.example.tasksocial.core.auth-play-services-base-18.0.1-5:/color/common_google_signin_btn_text_light.xml"
+    },
+    {
+        "merged": "com.example.tasksocial.core.auth-merged_res-12:/color/common_google_signin_btn_text_dark.xml",
+        "source": "com.example.tasksocial.core.auth-play-services-base-18.0.1-5:/color/common_google_signin_btn_text_dark.xml"
+    }
+]

@@ -1,6 +1,7 @@
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
+    id("com.google.devtools.ksp") version "1.9.0-1.0.13"
     id("com.google.gms.google-services")
 }
 
@@ -145,6 +146,12 @@ dependencies {
     
     // Preferences for settings storage
     implementation("androidx.datastore:datastore-preferences:1.0.0")
+    
+    // Room Database
+    val roomVersion = "2.6.1"
+    implementation("androidx.room:room-runtime:$roomVersion")
+    implementation("androidx.room:room-ktx:$roomVersion")
+    ksp("androidx.room:room-compiler:$roomVersion")
     
     // Date and time utilities
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.4.1")

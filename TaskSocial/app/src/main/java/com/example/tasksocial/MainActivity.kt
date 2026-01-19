@@ -45,6 +45,8 @@ class MainActivity : ComponentActivity() {
         try {
             AuthManager.initialize(this)
             ThemeManager.initialize(this)
+            // Initialize Room database
+            com.example.tasksocial.core.data.local.database.DatabaseProvider.initialize(this)
         } catch (e: Exception) {
             Log.e("MainActivity", "Initialization error: ${e.message}", e)
         }

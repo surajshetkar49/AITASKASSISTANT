@@ -1,0 +1,11 @@
+com.example.tasksocial.core.config-core-ktx-1.8.0-0 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3b230e670939a2166f52a7cfa23891d5\transformed\core-ktx-1.8.0\res
+com.example.tasksocial.core.config-lifecycle-runtime-2.3.1-1 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5d89b9aecfb9ecc7484b121aa7e1c2b0\transformed\lifecycle-runtime-2.3.1\res
+com.example.tasksocial.core.config-annotation-experimental-1.1.0-2 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c440585c71274fa87de9b480c0a4f50a\transformed\annotation-experimental-1.1.0\res
+com.example.tasksocial.core.config-core-1.8.0-3 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0\res
+com.example.tasksocial.core.config-pngs-4 D:\TaskSocial\TaskSocial\core\config\build\generated\res\pngs\release
+com.example.tasksocial.core.config-resValues-5 D:\TaskSocial\TaskSocial\core\config\build\generated\res\resValues\release
+com.example.tasksocial.core.config-mergeReleaseResources-6 D:\TaskSocial\TaskSocial\core\config\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.example.tasksocial.core.config-mergeReleaseResources-7 D:\TaskSocial\TaskSocial\core\config\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.example.tasksocial.core.config-merged_res-8 D:\TaskSocial\TaskSocial\core\config\build\intermediates\merged_res\release
+com.example.tasksocial.core.config-main-9 D:\TaskSocial\TaskSocial\core\config\src\main\res
+com.example.tasksocial.core.config-release-10 D:\TaskSocial\TaskSocial\core\config\src\release\res

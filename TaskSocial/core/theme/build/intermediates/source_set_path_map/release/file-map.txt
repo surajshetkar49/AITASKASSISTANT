@@ -1,0 +1,14 @@
+com.example.tasksocial.core.theme-datastore-preferences-1.0.0-0 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\174aca44706bbdfca69bf75b923dcf46\transformed\datastore-preferences-1.0.0\res
+com.example.tasksocial.core.theme-datastore-1.0.0-1 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3484e1a0b73114bc577b0956ed53948c\transformed\datastore-1.0.0\res
+com.example.tasksocial.core.theme-core-ktx-1.8.0-2 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3b230e670939a2166f52a7cfa23891d5\transformed\core-ktx-1.8.0\res
+com.example.tasksocial.core.theme-lifecycle-runtime-2.3.1-3 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5d89b9aecfb9ecc7484b121aa7e1c2b0\transformed\lifecycle-runtime-2.3.1\res
+com.example.tasksocial.core.theme-runtime-1.4.3-4 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9aa248434d81783aadcfdc55b43003fd\transformed\runtime-1.4.3\res
+com.example.tasksocial.core.theme-annotation-experimental-1.1.0-5 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c440585c71274fa87de9b480c0a4f50a\transformed\annotation-experimental-1.1.0\res
+com.example.tasksocial.core.theme-core-1.8.0-6 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0\res
+com.example.tasksocial.core.theme-pngs-7 D:\TaskSocial\TaskSocial\core\theme\build\generated\res\pngs\release
+com.example.tasksocial.core.theme-resValues-8 D:\TaskSocial\TaskSocial\core\theme\build\generated\res\resValues\release
+com.example.tasksocial.core.theme-mergeReleaseResources-9 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\incremental\release\mergeReleaseResources\merged.dir
+com.example.tasksocial.core.theme-mergeReleaseResources-10 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir
+com.example.tasksocial.core.theme-merged_res-11 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\merged_res\release
+com.example.tasksocial.core.theme-main-12 D:\TaskSocial\TaskSocial\core\theme\src\main\res
+com.example.tasksocial.core.theme-release-13 D:\TaskSocial\TaskSocial\core\theme\src\release\res

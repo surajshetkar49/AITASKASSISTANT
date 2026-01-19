@@ -36,6 +36,7 @@ import com.example.tasksocial.core.auth.AuthManager
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import android.util.Log
+import androidx.lifecycle.viewmodel.compose.viewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -48,9 +49,11 @@ fun DashboardScreen(
     onLogout: () -> Unit = {},
     onSignUpClick: () -> Unit = {},
     isGuestMode: Boolean = false,
-    userName: String? = null
+    userName: String? = null,
+    viewModel: DashboardViewModel = viewModel()
 ) {
     var selectedTab by remember { mutableStateOf(0) }
+    val uiState by viewModel.uiState.collectAsState()
     
     // Animation states
     val fadeInAnimation by animateFloatAsState(
@@ -156,7 +159,9 @@ fun DashboardScreen(
                 // Task Section
                 TaskSection(
                     onTodayTasksClick = onTaskPanelClick,
-                    onWeeklyOverviewClick = onTaskPanelClick
+                    onWeeklyOverviewClick = onTaskPanelClick,
+                    todaysTasks = uiState.todaysTasks,
+                    weeklyTasks = uiState.weeklyTasks
                 )
             }
             
@@ -164,7 +169,8 @@ fun DashboardScreen(
             item {
                 // Stats & Insights Section
                 StatsInsightsSection(
-                    onViewMoreClick = onCalendarClick
+                    onViewMoreClick = onCalendarClick,
+                    tasks = uiState.weeklyTasks
                 )
             }
         }
@@ -274,7 +280,9 @@ private fun HeaderSection(fadeInAnimation: Float, isGuestMode: Boolean = false, 
 @Composable
 private fun TaskSection(
     onTodayTasksClick: () -> Unit,
-    onWeeklyOverviewClick: () -> Unit
+    onWeeklyOverviewClick: () -> Unit,
+    todaysTasks: List<com.example.tasksocial.features.calendar.data.CalendarTask>,
+    weeklyTasks: List<com.example.tasksocial.features.calendar.data.CalendarTask>
 ) {
     Column(
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -291,22 +299,28 @@ private fun TaskSection(
             horizontalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             // Today's Tasks Card
+            val todaysCompleted = todaysTasks.count { it.status == com.example.tasksocial.features.calendar.data.TaskStatus.COMPLETED }
+            val todaysTotal = todaysTasks.size
+            val todaysProgress = if (todaysTotal > 0) todaysCompleted.toFloat() / todaysTotal.toFloat() else 0f
             TaskCard(
                 title = "Today's Tasks",
-                completed = 0,
-                total = 0,
-                progress = 0f,
+                completed = todaysCompleted,
+                total = todaysTotal,
+                progress = todaysProgress,
                 color = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.weight(1f),
                 onClick = onTodayTasksClick
             )
             
             // Weekly Overview Card
+            val weeklyCompleted = weeklyTasks.count { it.status == com.example.tasksocial.features.calendar.data.TaskStatus.COMPLETED }
+            val weeklyTotal = weeklyTasks.size
+            val weeklyProgress = if (weeklyTotal > 0) weeklyCompleted.toFloat() / weeklyTotal.toFloat() else 0f
             TaskCard(
                 title = "Weekly Overview",
-                completed = 0,
-                total = 0,
-                progress = 0f,
+                completed = weeklyCompleted,
+                total = weeklyTotal,
+                progress = weeklyProgress,
                 color = MaterialTheme.colorScheme.secondary,
                 modifier = Modifier.weight(1f),
                 onClick = onWeeklyOverviewClick
@@ -405,7 +419,10 @@ private fun TaskCategoryDot(label: String, color: Color) {
 
 
 @Composable
-private fun StatsInsightsSection(onViewMoreClick: () -> Unit) {
+private fun StatsInsightsSection(
+    onViewMoreClick: () -> Unit,
+    tasks: List<com.example.tasksocial.features.calendar.data.CalendarTask>
+) {
     Card(
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
@@ -452,16 +469,19 @@ private fun StatsInsightsSection(onViewMoreClick: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                val completedTasks = tasks.count { it.status == com.example.tasksocial.features.calendar.data.TaskStatus.COMPLETED }
+                val totalTasks = tasks.size
+                val productivityScore = if (totalTasks > 0) (completedTasks.toFloat() / totalTasks.toFloat() * 100).toInt() else 0
                 StatCard(
                     title = "Productivity Score",
-                    value = "0%",
+                    value = "$productivityScore%",
                     icon = Icons.Default.Star,
                     modifier = Modifier.weight(1f)
                 )
                 
                 StatCard(
                     title = "Tasks Completed",
-                    value = "0/0",
+                    value = "$completedTasks/$totalTasks",
                     icon = Icons.Default.CheckCircle,
                     modifier = Modifier.weight(1f)
                 )

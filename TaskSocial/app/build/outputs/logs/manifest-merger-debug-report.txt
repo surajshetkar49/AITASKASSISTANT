@@ -110,11 +110,12 @@ MERGED from [androidx.lifecycle:lifecycle-viewmodel-ktx:2.6.2] C:\Users\Suraj Sh
 MERGED from [androidx.lifecycle:lifecycle-runtime-compose:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c7f8b4db0c2d7646c2bb84f2b5e09b47\transformed\lifecycle-runtime-compose-2.6.2\AndroidManifest.xml:2:1-7:12
 MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\be333188631c6d33f9e6e4473ba21ceb\transformed\lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\66ac63c1f78e76291c9b440e1c963e31\transformed\lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:17:1-31:12
-MERGED from [androidx.sqlite:sqlite-framework:2.3.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a11b39749d09e6ff663d06673ad53ed7\transformed\sqlite-framework-2.3.0\AndroidManifest.xml:17:1-22:12
-MERGED from [androidx.sqlite:sqlite:2.3.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6b89f950515fdb4472343cfe5c7ffd07\transformed\sqlite-2.3.0\AndroidManifest.xml:17:1-22:12
-MERGED from [com.google.firebase:firebase-components:17.1.5] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c61b5bdbb1898997adb9c793f7ed9df\transformed\firebase-components-17.1.5\AndroidManifest.xml:15:1-20:12
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:17:1-31:12
+MERGED from [androidx.room:room-ktx:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\7c9cdd637d61c19c533878baab2e968b\transformed\room-ktx-2.6.1\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ad1be013119cef5dd41ecfbccb99e3e6\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:17:1-22:12
+MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6bdba05b12716cc07c398821e61d1e86\transformed\sqlite-2.4.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9489e61a92dabb37f550e8f7f1eadafc\transformed\core-runtime-2.2.0\AndroidManifest.xml:17:1-22:12
+MERGED from [com.google.firebase:firebase-components:17.1.5] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c61b5bdbb1898997adb9c793f7ed9df\transformed\firebase-components-17.1.5\AndroidManifest.xml:15:1-20:12
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:17:1-55:12
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ee19ebc2a245415ceb79f548875ce868\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:17:1-22:12
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ef1bf77c90813afedd607d113229c149\transformed\startup-runtime-1.1.1\AndroidManifest.xml:17:1-33:12
@@ -221,8 +222,8 @@ MERGED from [com.google.android.gms:play-services-basement:18.1.0] C:\Users\Sura
 MERGED from [com.google.android.gms:play-services-basement:18.1.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\dd9d9a628218c2d648a21c32e634c9c7\transformed\play-services-basement-18.1.0\AndroidManifest.xml:20:5-24:19
 MERGED from [androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:28:5-89
 MERGED from [androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:28:5-89
-MERGED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:23:5-29:19
-MERGED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:23:5-29:19
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:23:5-29:19
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:23:5-53:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ef1bf77c90813afedd607d113229c149\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
@@ -487,16 +488,18 @@ MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\Sura
 MERGED from [androidx.lifecycle:lifecycle-viewmodel-compose:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\be333188631c6d33f9e6e4473ba21ceb\transformed\lifecycle-viewmodel-compose-2.6.2\AndroidManifest.xml:20:5-44
 MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\66ac63c1f78e76291c9b440e1c963e31\transformed\lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:20:5-44
 MERGED from [androidx.lifecycle:lifecycle-runtime-ktx:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\66ac63c1f78e76291c9b440e1c963e31\transformed\lifecycle-runtime-ktx-2.6.2\AndroidManifest.xml:20:5-44
-MERGED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:21:5-44
-MERGED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:21:5-44
-MERGED from [androidx.sqlite:sqlite-framework:2.3.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a11b39749d09e6ff663d06673ad53ed7\transformed\sqlite-framework-2.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.sqlite:sqlite-framework:2.3.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\a11b39749d09e6ff663d06673ad53ed7\transformed\sqlite-framework-2.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.sqlite:sqlite:2.3.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6b89f950515fdb4472343cfe5c7ffd07\transformed\sqlite-2.3.0\AndroidManifest.xml:20:5-44
-MERGED from [androidx.sqlite:sqlite:2.3.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6b89f950515fdb4472343cfe5c7ffd07\transformed\sqlite-2.3.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.firebase:firebase-components:17.1.5] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c61b5bdbb1898997adb9c793f7ed9df\transformed\firebase-components-17.1.5\AndroidManifest.xml:18:5-44
-MERGED from [com.google.firebase:firebase-components:17.1.5] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c61b5bdbb1898997adb9c793f7ed9df\transformed\firebase-components-17.1.5\AndroidManifest.xml:18:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:21:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\7c9cdd637d61c19c533878baab2e968b\transformed\room-ktx-2.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.room:room-ktx:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\7c9cdd637d61c19c533878baab2e968b\transformed\room-ktx-2.6.1\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ad1be013119cef5dd41ecfbccb99e3e6\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite-framework:2.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ad1be013119cef5dd41ecfbccb99e3e6\transformed\sqlite-framework-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6bdba05b12716cc07c398821e61d1e86\transformed\sqlite-2.4.0\AndroidManifest.xml:20:5-44
+MERGED from [androidx.sqlite:sqlite:2.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6bdba05b12716cc07c398821e61d1e86\transformed\sqlite-2.4.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9489e61a92dabb37f550e8f7f1eadafc\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.arch.core:core-runtime:2.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9489e61a92dabb37f550e8f7f1eadafc\transformed\core-runtime-2.2.0\AndroidManifest.xml:20:5-44
+MERGED from [com.google.firebase:firebase-components:17.1.5] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c61b5bdbb1898997adb9c793f7ed9df\transformed\firebase-components-17.1.5\AndroidManifest.xml:18:5-44
+MERGED from [com.google.firebase:firebase-components:17.1.5] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c61b5bdbb1898997adb9c793f7ed9df\transformed\firebase-components-17.1.5\AndroidManifest.xml:18:5-44
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
 MERGED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:21:5-44
 MERGED from [androidx.localbroadcastmanager:localbroadcastmanager:1.0.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ee19ebc2a245415ceb79f548875ce868\transformed\localbroadcastmanager-1.0.0\AndroidManifest.xml:20:5-44
@@ -1078,15 +1081,15 @@ ADDED from [androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\tra
 	android:name
 		ADDED from [androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:26:22-94
 service#androidx.room.MultiInstanceInvalidationService
-ADDED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:24:9-28:63
+ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
 	android:exported
-		ADDED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:27:13-37
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
 	tools:ignore
-		ADDED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:28:13-60
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:28:13-60
 	android:directBootAware
-		ADDED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:26:13-43
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
 	android:name
-		ADDED from [androidx.room:room-runtime:2.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bf3a19fbf6f1c14d4f435adff0608436\transformed\room-runtime-2.5.0\AndroidManifest.xml:25:13-74
+		ADDED from [androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
 meta-data#androidx.profileinstaller.ProfileInstallerInitializer
 ADDED from [androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
 	android:value

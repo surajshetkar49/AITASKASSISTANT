@@ -29,7 +29,7 @@ com.example.tasksocial.test.app-profileinstaller-1.3.1-27 C:\Users\Suraj Shetkar
 com.example.tasksocial.test.app-savedstate-1.2.1-28 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e33a455ffc82d5213001f67140b88064\transformed\savedstate-1.2.1\res
 com.example.tasksocial.test.app-startup-runtime-1.1.1-29 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\ef1bf77c90813afedd607d113229c149\transformed\startup-runtime-1.1.1\res
 com.example.tasksocial.test.app-runtime-saveable-release-30 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\f0b3b1caafb8d8c9c2067e6a44f96914\transformed\runtime-saveable-release\res
-com.example.tasksocial.test.app-androidTest-31 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\generated\res\resValues\androidTest\debug
-com.example.tasksocial.test.app-mergeDebugAndroidTestResources-32 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
-com.example.tasksocial.test.app-mergeDebugAndroidTestResources-33 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
-com.example.tasksocial.test.app-merged_res-34 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\app\build\intermediates\merged_res\debugAndroidTest
+com.example.tasksocial.test.app-androidTest-31 D:\TaskSocial\TaskSocial\app\build\generated\res\resValues\androidTest\debug
+com.example.tasksocial.test.app-mergeDebugAndroidTestResources-32 D:\TaskSocial\TaskSocial\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.tasksocial.test.app-mergeDebugAndroidTestResources-33 D:\TaskSocial\TaskSocial\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.tasksocial.test.app-merged_res-34 D:\TaskSocial\TaskSocial\app\build\intermediates\merged_res\debugAndroidTest

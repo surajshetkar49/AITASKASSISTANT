@@ -6,8 +6,8 @@ com.example.tasksocial.core.theme.test.theme-lifecycle-runtime-2.3.1-4 C:\Users\
 com.example.tasksocial.core.theme.test.theme-runtime-1.4.3-5 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9aa248434d81783aadcfdc55b43003fd\transformed\runtime-1.4.3\res
 com.example.tasksocial.core.theme.test.theme-annotation-experimental-1.1.0-6 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c440585c71274fa87de9b480c0a4f50a\transformed\annotation-experimental-1.1.0\res
 com.example.tasksocial.core.theme.test.theme-core-1.8.0-7 C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0\res
-com.example.tasksocial.core.theme.test.theme-androidTest-8 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\generated\res\resValues\androidTest\debug
-com.example.tasksocial.core.theme.test.theme-mergeDebugAndroidTestResources-9 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
-com.example.tasksocial.core.theme.test.theme-mergeDebugAndroidTestResources-10 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
-com.example.tasksocial.core.theme.test.theme-merged_res-11 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\merged_res\debugAndroidTest
-com.example.tasksocial.core.theme.test.theme-packaged_res-12 D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\packaged_res\debug
+com.example.tasksocial.core.theme.test.theme-androidTest-8 D:\TaskSocial\TaskSocial\core\theme\build\generated\res\resValues\androidTest\debug
+com.example.tasksocial.core.theme.test.theme-mergeDebugAndroidTestResources-9 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.example.tasksocial.core.theme.test.theme-mergeDebugAndroidTestResources-10 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.example.tasksocial.core.theme.test.theme-merged_res-11 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\merged_res\debugAndroidTest
+com.example.tasksocial.core.theme.test.theme-packaged_res-12 D:\TaskSocial\TaskSocial\core\theme\build\intermediates\packaged_res\debug

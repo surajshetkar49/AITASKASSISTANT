@@ -1,0 +1,577 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.example.tasksocial"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="26"
+9        android:targetSdkVersion="34" />
+10
+11    <uses-permission android:name="android.permission.INTERNET" />
+11-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:5:5-67
+11-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:5:22-64
+12    <uses-permission android:name="android.permission.WAKE_LOCK" />
+12-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:23:5-68
+12-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:23:22-65
+13    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+13-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:24:5-79
+13-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:24:22-76
+14    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+14-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:25:5-81
+14-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:25:22-78
+15    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+15-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:26:5-77
+15-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:26:22-74
+16    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
+16-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:25:5-79
+16-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:25:22-76
+17    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_ATTRIBUTION" />
+17-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:26:5-88
+17-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:26:22-85
+18    <uses-permission android:name="android.permission.ACCESS_ADSERVICES_AD_ID" />
+18-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:27:5-82
+18-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:27:22-79
+19    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+19-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:26:5-110
+19-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:26:22-107
+20    <uses-permission android:name="com.google.android.providers.gsf.permission.READ_GSERVICES" />
+20-->[com.google.android.recaptcha:recaptcha:18.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9e458fe70daa423eb58b7596f2fd60b1\transformed\recaptcha-18.4.0\AndroidManifest.xml:9:5-98
+20-->[com.google.android.recaptcha:recaptcha:18.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9e458fe70daa423eb58b7596f2fd60b1\transformed\recaptcha-18.4.0\AndroidManifest.xml:9:22-95
+21
+22    <permission
+22-->[androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:22:5-24:47
+23        android:name="com.example.tasksocial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+23-->[androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:23:9-81
+24        android:protectionLevel="signature" />
+24-->[androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:24:9-44
+25
+26    <uses-permission android:name="com.example.tasksocial.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+26-->[androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:26:5-97
+26-->[androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:26:22-94
+27
+28    <application
+28-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:7:5-28:19
+29        android:allowBackup="true"
+29-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:8:9-35
+30        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+30-->[androidx.core:core:1.10.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3487d8ef9d412e425dc20b357b6ddf07\transformed\core-1.10.0\AndroidManifest.xml:28:18-86
+31        android:dataExtractionRules="@xml/data_extraction_rules"
+31-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:9:9-65
+32        android:extractNativeLibs="false"
+33        android:fullBackupContent="@xml/backup_rules"
+33-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:10:9-54
+34        android:icon="@mipmap/ic_launcher"
+34-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:11:9-43
+35        android:label="@string/app_name"
+35-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:12:9-41
+36        android:roundIcon="@mipmap/ic_launcher_round"
+36-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:13:9-54
+37        android:supportsRtl="true"
+37-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:14:9-35
+38        android:theme="@style/Theme.TaskSocial"
+38-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:16:9-48
+39        android:usesCleartextTraffic="true" >
+39-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:15:9-44
+40        <activity
+40-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:18:9-27:20
+41            android:name="com.example.tasksocial.MainActivity"
+41-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:19:13-41
+42            android:exported="true"
+42-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:20:13-36
+43            android:theme="@style/Theme.TaskSocial" >
+43-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:21:13-52
+44            <intent-filter>
+44-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:22:13-26:29
+45                <action android:name="android.intent.action.MAIN" />
+45-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:23:17-69
+45-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:23:25-66
+46
+47                <category android:name="android.intent.category.LAUNCHER" />
+47-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:25:17-77
+47-->D:\TaskSocial\TaskSocial\app\src\main\AndroidManifest.xml:25:27-74
+48            </intent-filter>
+49        </activity>
+50
+51        <provider
+51-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:29:9-37:20
+52            android:name="androidx.startup.InitializationProvider"
+52-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:30:13-67
+53            android:authorities="com.example.tasksocial.androidx-startup"
+53-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:31:13-68
+54            android:exported="false" >
+54-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:32:13-37
+55            <meta-data
+55-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:34:13-36:52
+56                android:name="androidx.work.WorkManagerInitializer"
+56-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:35:17-68
+57                android:value="androidx.startup" />
+57-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:36:17-49
+58            <meta-data
+58-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c9b84523ee566fc474035c503cb2045\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+59                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+59-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c9b84523ee566fc474035c503cb2045\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+60                android:value="androidx.startup" />
+60-->[androidx.emoji2:emoji2:1.4.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4c9b84523ee566fc474035c503cb2045\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+61            <meta-data
+61-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\1cc69baa05ee22a7b5167a143c89dfed\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:29:13-31:52
+62                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+62-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\1cc69baa05ee22a7b5167a143c89dfed\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:30:17-78
+63                android:value="androidx.startup" />
+63-->[androidx.lifecycle:lifecycle-process:2.6.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\1cc69baa05ee22a7b5167a143c89dfed\transformed\lifecycle-process-2.6.2\AndroidManifest.xml:31:17-49
+64            <meta-data
+64-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:29:13-31:52
+65                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+65-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:30:17-85
+66                android:value="androidx.startup" />
+66-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:31:17-49
+67        </provider>
+68
+69        <service
+69-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:39:9-45:35
+70            android:name="androidx.work.impl.background.systemalarm.SystemAlarmService"
+70-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:40:13-88
+71            android:directBootAware="false"
+71-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:41:13-44
+72            android:enabled="@bool/enable_system_alarm_service_default"
+72-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:42:13-72
+73            android:exported="false" />
+73-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:43:13-37
+74        <service
+74-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:46:9-52:35
+75            android:name="androidx.work.impl.background.systemjob.SystemJobService"
+75-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:47:13-84
+76            android:directBootAware="false"
+76-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:48:13-44
+77            android:enabled="@bool/enable_system_job_service_default"
+77-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:49:13-70
+78            android:exported="true"
+78-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:50:13-36
+79            android:permission="android.permission.BIND_JOB_SERVICE" />
+79-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:51:13-69
+80        <service
+80-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:53:9-59:35
+81            android:name="androidx.work.impl.foreground.SystemForegroundService"
+81-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:54:13-81
+82            android:directBootAware="false"
+82-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:55:13-44
+83            android:enabled="@bool/enable_system_foreground_service_default"
+83-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:56:13-77
+84            android:exported="false" />
+84-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:57:13-37
+85
+86        <receiver
+86-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:61:9-66:35
+87            android:name="androidx.work.impl.utils.ForceStopRunnable$BroadcastReceiver"
+87-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:62:13-88
+88            android:directBootAware="false"
+88-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:63:13-44
+89            android:enabled="true"
+89-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:64:13-35
+90            android:exported="false" />
+90-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:65:13-37
+91        <receiver
+91-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:67:9-77:20
+92            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryChargingProxy"
+92-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:68:13-106
+93            android:directBootAware="false"
+93-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:69:13-44
+94            android:enabled="false"
+94-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:70:13-36
+95            android:exported="false" >
+95-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:71:13-37
+96            <intent-filter>
+96-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:73:13-76:29
+97                <action android:name="android.intent.action.ACTION_POWER_CONNECTED" />
+97-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:74:17-87
+97-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:74:25-84
+98                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED" />
+98-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:75:17-90
+98-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:75:25-87
+99            </intent-filter>
+100        </receiver>
+101        <receiver
+101-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:78:9-88:20
+102            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$BatteryNotLowProxy"
+102-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:79:13-104
+103            android:directBootAware="false"
+103-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:80:13-44
+104            android:enabled="false"
+104-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:81:13-36
+105            android:exported="false" >
+105-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:82:13-37
+106            <intent-filter>
+106-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:84:13-87:29
+107                <action android:name="android.intent.action.BATTERY_OKAY" />
+107-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:85:17-77
+107-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:85:25-74
+108                <action android:name="android.intent.action.BATTERY_LOW" />
+108-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:86:17-76
+108-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:86:25-73
+109            </intent-filter>
+110        </receiver>
+111        <receiver
+111-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:89:9-99:20
+112            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$StorageNotLowProxy"
+112-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:90:13-104
+113            android:directBootAware="false"
+113-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:91:13-44
+114            android:enabled="false"
+114-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:92:13-36
+115            android:exported="false" >
+115-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:93:13-37
+116            <intent-filter>
+116-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:95:13-98:29
+117                <action android:name="android.intent.action.DEVICE_STORAGE_LOW" />
+117-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:96:17-83
+117-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:96:25-80
+118                <action android:name="android.intent.action.DEVICE_STORAGE_OK" />
+118-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:97:17-82
+118-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:97:25-79
+119            </intent-filter>
+120        </receiver>
+121        <receiver
+121-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:100:9-109:20
+122            android:name="androidx.work.impl.background.systemalarm.ConstraintProxy$NetworkStateProxy"
+122-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:101:13-103
+123            android:directBootAware="false"
+123-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:102:13-44
+124            android:enabled="false"
+124-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:103:13-36
+125            android:exported="false" >
+125-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:104:13-37
+126            <intent-filter>
+126-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:106:13-108:29
+127                <action android:name="android.net.conn.CONNECTIVITY_CHANGE" />
+127-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:107:17-79
+127-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:107:25-76
+128            </intent-filter>
+129        </receiver>
+130        <receiver
+130-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:110:9-121:20
+131            android:name="androidx.work.impl.background.systemalarm.RescheduleReceiver"
+131-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:111:13-88
+132            android:directBootAware="false"
+132-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:112:13-44
+133            android:enabled="false"
+133-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:113:13-36
+134            android:exported="false" >
+134-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:114:13-37
+135            <intent-filter>
+135-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:116:13-120:29
+136                <action android:name="android.intent.action.BOOT_COMPLETED" />
+136-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:117:17-79
+136-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:117:25-76
+137                <action android:name="android.intent.action.TIME_SET" />
+137-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:118:17-73
+137-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:118:25-70
+138                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+138-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:119:17-81
+138-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:119:25-78
+139            </intent-filter>
+140        </receiver>
+141        <receiver
+141-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:122:9-131:20
+142            android:name="androidx.work.impl.background.systemalarm.ConstraintProxyUpdateReceiver"
+142-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:123:13-99
+143            android:directBootAware="false"
+143-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:124:13-44
+144            android:enabled="@bool/enable_system_alarm_service_default"
+144-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:125:13-72
+145            android:exported="false" >
+145-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:126:13-37
+146            <intent-filter>
+146-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:128:13-130:29
+147                <action android:name="androidx.work.impl.background.systemalarm.UpdateProxies" />
+147-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:129:17-98
+147-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:129:25-95
+148            </intent-filter>
+149        </receiver>
+150        <receiver
+150-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:132:9-142:20
+151            android:name="androidx.work.impl.diagnostics.DiagnosticsReceiver"
+151-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:133:13-78
+152            android:directBootAware="false"
+152-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:134:13-44
+153            android:enabled="true"
+153-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:135:13-35
+154            android:exported="true"
+154-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:136:13-36
+155            android:permission="android.permission.DUMP" >
+155-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:137:13-57
+156            <intent-filter>
+156-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:139:13-141:29
+157                <action android:name="androidx.work.diagnostics.REQUEST_DIAGNOSTICS" />
+157-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:140:17-88
+157-->[androidx.work:work-runtime:2.8.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c55f0bf05d1d91a16e5a22684c06005c\transformed\work-runtime-2.8.1\AndroidManifest.xml:140:25-85
+158            </intent-filter>
+159        </receiver>
+160
+161        <service
+161-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:8:9-14:19
+162            android:name="com.google.firebase.components.ComponentDiscoveryService"
+162-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:9:13-84
+163            android:directBootAware="true"
+163-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:32:13-43
+164            android:exported="false" >
+164-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:10:13-37
+165            <meta-data
+165-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:11:13-13:85
+166                android:name="com.google.firebase.components:com.google.firebase.auth.ktx.FirebaseAuthLegacyRegistrar"
+166-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:12:17-119
+167                android:value="com.google.firebase.components.ComponentRegistrar" />
+167-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:13:17-82
+168            <meta-data
+168-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:69:13-71:85
+169                android:name="com.google.firebase.components:com.google.firebase.auth.FirebaseAuthRegistrar"
+169-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:70:17-109
+170                android:value="com.google.firebase.components.ComponentRegistrar" />
+170-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:71:17-82
+171            <meta-data
+171-->[com.google.firebase:firebase-analytics-ktx:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3a0fd4ade9ddc516d3d957f7a4dd9a72\transformed\firebase-analytics-ktx-21.5.1\AndroidManifest.xml:11:13-13:85
+172                android:name="com.google.firebase.components:com.google.firebase.analytics.ktx.FirebaseAnalyticsLegacyRegistrar"
+172-->[com.google.firebase:firebase-analytics-ktx:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3a0fd4ade9ddc516d3d957f7a4dd9a72\transformed\firebase-analytics-ktx-21.5.1\AndroidManifest.xml:12:17-129
+173                android:value="com.google.firebase.components.ComponentRegistrar" />
+173-->[com.google.firebase:firebase-analytics-ktx:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3a0fd4ade9ddc516d3d957f7a4dd9a72\transformed\firebase-analytics-ktx-21.5.1\AndroidManifest.xml:13:17-82
+174            <meta-data
+174-->[com.google.firebase:firebase-firestore-ktx:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9121883d06aad528c4308a1da829b781\transformed\firebase-firestore-ktx-24.10.3\AndroidManifest.xml:12:13-14:85
+175                android:name="com.google.firebase.components:com.google.firebase.firestore.ktx.FirebaseFirestoreLegacyRegistrar"
+175-->[com.google.firebase:firebase-firestore-ktx:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9121883d06aad528c4308a1da829b781\transformed\firebase-firestore-ktx-24.10.3\AndroidManifest.xml:13:17-129
+176                android:value="com.google.firebase.components.ComponentRegistrar" />
+176-->[com.google.firebase:firebase-firestore-ktx:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\9121883d06aad528c4308a1da829b781\transformed\firebase-firestore-ktx-24.10.3\AndroidManifest.xml:14:17-82
+177            <meta-data
+177-->[com.google.firebase:firebase-firestore:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\57e8277b2830f4699f84dde577a46fe4\transformed\firebase-firestore-24.10.3\AndroidManifest.xml:17:13-19:85
+178                android:name="com.google.firebase.components:com.google.firebase.firestore.FirebaseFirestoreKtxRegistrar"
+178-->[com.google.firebase:firebase-firestore:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\57e8277b2830f4699f84dde577a46fe4\transformed\firebase-firestore-24.10.3\AndroidManifest.xml:18:17-122
+179                android:value="com.google.firebase.components.ComponentRegistrar" />
+179-->[com.google.firebase:firebase-firestore:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\57e8277b2830f4699f84dde577a46fe4\transformed\firebase-firestore-24.10.3\AndroidManifest.xml:19:17-82
+180            <meta-data
+180-->[com.google.firebase:firebase-firestore:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\57e8277b2830f4699f84dde577a46fe4\transformed\firebase-firestore-24.10.3\AndroidManifest.xml:20:13-22:85
+181                android:name="com.google.firebase.components:com.google.firebase.firestore.FirestoreRegistrar"
+181-->[com.google.firebase:firebase-firestore:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\57e8277b2830f4699f84dde577a46fe4\transformed\firebase-firestore-24.10.3\AndroidManifest.xml:21:17-111
+182                android:value="com.google.firebase.components.ComponentRegistrar" />
+182-->[com.google.firebase:firebase-firestore:24.10.3] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\57e8277b2830f4699f84dde577a46fe4\transformed\firebase-firestore-24.10.3\AndroidManifest.xml:22:17-82
+183            <meta-data
+183-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:37:13-39:85
+184                android:name="com.google.firebase.components:com.google.firebase.analytics.connector.internal.AnalyticsConnectorRegistrar"
+184-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:38:17-139
+185                android:value="com.google.firebase.components.ComponentRegistrar" />
+185-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:39:17-82
+186            <meta-data
+186-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5f164f011aa807a89f5e5465a4cbd3f6\transformed\firebase-installations-17.2.0\AndroidManifest.xml:15:13-17:85
+187                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsKtxRegistrar"
+187-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5f164f011aa807a89f5e5465a4cbd3f6\transformed\firebase-installations-17.2.0\AndroidManifest.xml:16:17-130
+188                android:value="com.google.firebase.components.ComponentRegistrar" />
+188-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5f164f011aa807a89f5e5465a4cbd3f6\transformed\firebase-installations-17.2.0\AndroidManifest.xml:17:17-82
+189            <meta-data
+189-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5f164f011aa807a89f5e5465a4cbd3f6\transformed\firebase-installations-17.2.0\AndroidManifest.xml:18:13-20:85
+190                android:name="com.google.firebase.components:com.google.firebase.installations.FirebaseInstallationsRegistrar"
+190-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5f164f011aa807a89f5e5465a4cbd3f6\transformed\firebase-installations-17.2.0\AndroidManifest.xml:19:17-127
+191                android:value="com.google.firebase.components.ComponentRegistrar" />
+191-->[com.google.firebase:firebase-installations:17.2.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5f164f011aa807a89f5e5465a4cbd3f6\transformed\firebase-installations-17.2.0\AndroidManifest.xml:20:17-82
+192            <meta-data
+192-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2c6f70443113d4990a25e470a05ad41\transformed\firebase-common-ktx-20.4.2\AndroidManifest.xml:12:13-14:85
+193                android:name="com.google.firebase.components:com.google.firebase.ktx.FirebaseCommonLegacyRegistrar"
+193-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2c6f70443113d4990a25e470a05ad41\transformed\firebase-common-ktx-20.4.2\AndroidManifest.xml:13:17-116
+194                android:value="com.google.firebase.components.ComponentRegistrar" />
+194-->[com.google.firebase:firebase-common-ktx:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2c6f70443113d4990a25e470a05ad41\transformed\firebase-common-ktx-20.4.2\AndroidManifest.xml:14:17-82
+195            <meta-data
+195-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:35:13-37:85
+196                android:name="com.google.firebase.components:com.google.firebase.FirebaseCommonKtxRegistrar"
+196-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:36:17-109
+197                android:value="com.google.firebase.components.ComponentRegistrar" />
+197-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:37:17-82
+198        </service>
+199
+200        <activity
+200-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:29:9-46:20
+201            android:name="com.google.firebase.auth.internal.GenericIdpActivity"
+201-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:30:13-80
+202            android:excludeFromRecents="true"
+202-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:31:13-46
+203            android:exported="true"
+203-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:32:13-36
+204            android:launchMode="singleTask"
+204-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:33:13-44
+205            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+205-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:34:13-72
+206            <intent-filter>
+206-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:35:13-45:29
+207                <action android:name="android.intent.action.VIEW" />
+207-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:36:17-69
+207-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:36:25-66
+208
+209                <category android:name="android.intent.category.DEFAULT" />
+209-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:38:17-76
+209-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:38:27-73
+210                <category android:name="android.intent.category.BROWSABLE" />
+210-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:39:17-78
+210-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:39:27-75
+211
+212                <data
+212-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:41:17-44:51
+213                    android:host="firebase.auth"
+213-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:42:21-49
+214                    android:path="/"
+214-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:43:21-37
+215                    android:scheme="genericidp" />
+215-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:44:21-48
+216            </intent-filter>
+217        </activity>
+218        <activity
+218-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:47:9-64:20
+219            android:name="com.google.firebase.auth.internal.RecaptchaActivity"
+219-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:48:13-79
+220            android:excludeFromRecents="true"
+220-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:49:13-46
+221            android:exported="true"
+221-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:50:13-36
+222            android:launchMode="singleTask"
+222-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:51:13-44
+223            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+223-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:52:13-72
+224            <intent-filter>
+224-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:53:13-63:29
+225                <action android:name="android.intent.action.VIEW" />
+225-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:36:17-69
+225-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:36:25-66
+226
+227                <category android:name="android.intent.category.DEFAULT" />
+227-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:38:17-76
+227-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:38:27-73
+228                <category android:name="android.intent.category.BROWSABLE" />
+228-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:39:17-78
+228-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:39:27-75
+229
+230                <data
+230-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:41:17-44:51
+231                    android:host="firebase.auth"
+231-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:42:21-49
+232                    android:path="/"
+232-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:43:21-37
+233                    android:scheme="recaptcha" />
+233-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:44:21-48
+234            </intent-filter>
+235        </activity>
+236
+237        <property
+237-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:30:9-32:61
+238            android:name="android.adservices.AD_SERVICES_CONFIG"
+238-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:31:13-65
+239            android:resource="@xml/ga_ad_services_config" />
+239-->[com.google.android.gms:play-services-measurement-api:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\54ba4def7f22c1077accb886e242a5c1\transformed\play-services-measurement-api-21.5.1\AndroidManifest.xml:32:13-58
+240
+241        <provider
+241-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:23:9-28:39
+242            android:name="com.google.firebase.provider.FirebaseInitProvider"
+242-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:24:13-77
+243            android:authorities="com.example.tasksocial.firebaseinitprovider"
+243-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:25:13-72
+244            android:directBootAware="true"
+244-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:26:13-43
+245            android:exported="false"
+245-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:27:13-37
+246            android:initOrder="100" />
+246-->[com.google.firebase:firebase-common:20.4.2] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\2d64209c6db8d33425f82c88e6f9faf9\transformed\firebase-common-20.4.2\AndroidManifest.xml:28:13-36
+247
+248        <receiver
+248-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:29:9-33:20
+249            android:name="com.google.android.gms.measurement.AppMeasurementReceiver"
+249-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:30:13-85
+250            android:enabled="true"
+250-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:31:13-35
+251            android:exported="false" >
+251-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:32:13-37
+252        </receiver>
+253
+254        <service
+254-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:35:9-38:40
+255            android:name="com.google.android.gms.measurement.AppMeasurementService"
+255-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:36:13-84
+256            android:enabled="true"
+256-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:37:13-35
+257            android:exported="false" />
+257-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:38:13-37
+258        <service
+258-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:39:9-43:72
+259            android:name="com.google.android.gms.measurement.AppMeasurementJobService"
+259-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:40:13-87
+260            android:enabled="true"
+260-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:41:13-35
+261            android:exported="false"
+261-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:42:13-37
+262            android:permission="android.permission.BIND_JOB_SERVICE" />
+262-->[com.google.android.gms:play-services-measurement:21.5.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\685f16ffd56fad99b61cb0f7c52e98da\transformed\play-services-measurement-21.5.1\AndroidManifest.xml:43:13-69
+263
+264        <uses-library
+264-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6c1b0c3e42b1758de3148b7490954500\transformed\ads-adservices-1.0.0-beta05\AndroidManifest.xml:23:9-25:40
+265            android:name="android.ext.adservices"
+265-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6c1b0c3e42b1758de3148b7490954500\transformed\ads-adservices-1.0.0-beta05\AndroidManifest.xml:24:13-50
+266            android:required="false" />
+266-->[androidx.privacysandbox.ads:ads-adservices:1.0.0-beta05] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6c1b0c3e42b1758de3148b7490954500\transformed\ads-adservices-1.0.0-beta05\AndroidManifest.xml:25:13-37
+267
+268        <activity
+268-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\cac1ae7d9d6122f6a72cf5a8f33c3cfc\transformed\play-services-base-18.0.1\AndroidManifest.xml:20:9-22:45
+269            android:name="com.google.android.gms.common.api.GoogleApiActivity"
+269-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\cac1ae7d9d6122f6a72cf5a8f33c3cfc\transformed\play-services-base-18.0.1\AndroidManifest.xml:20:19-85
+270            android:exported="false"
+270-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\cac1ae7d9d6122f6a72cf5a8f33c3cfc\transformed\play-services-base-18.0.1\AndroidManifest.xml:22:19-43
+271            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+271-->[com.google.android.gms:play-services-base:18.0.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\cac1ae7d9d6122f6a72cf5a8f33c3cfc\transformed\play-services-base-18.0.1\AndroidManifest.xml:21:19-78
+272
+273        <meta-data
+273-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\dd9d9a628218c2d648a21c32e634c9c7\transformed\play-services-basement-18.1.0\AndroidManifest.xml:21:9-23:69
+274            android:name="com.google.android.gms.version"
+274-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\dd9d9a628218c2d648a21c32e634c9c7\transformed\play-services-basement-18.1.0\AndroidManifest.xml:22:13-58
+275            android:value="@integer/google_play_services_version" />
+275-->[com.google.android.gms:play-services-basement:18.1.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\dd9d9a628218c2d648a21c32e634c9c7\transformed\play-services-basement-18.1.0\AndroidManifest.xml:23:13-66
+276
+277        <service
+277-->[androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:24:9-28:63
+278            android:name="androidx.room.MultiInstanceInvalidationService"
+278-->[androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:25:13-74
+279            android:directBootAware="true"
+279-->[androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:26:13-43
+280            android:exported="false" />
+280-->[androidx.room:room-runtime:2.6.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8c078be49a84d69edfcf2e0002c8386d\transformed\room-runtime-2.6.1\AndroidManifest.xml:27:13-37
+281
+282        <receiver
+282-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:34:9-52:20
+283            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+283-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:35:13-76
+284            android:directBootAware="false"
+284-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:36:13-44
+285            android:enabled="true"
+285-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:37:13-35
+286            android:exported="true"
+286-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:38:13-36
+287            android:permission="android.permission.DUMP" >
+287-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:39:13-57
+288            <intent-filter>
+288-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:40:13-42:29
+289                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+289-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:17-91
+289-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:41:25-88
+290            </intent-filter>
+291            <intent-filter>
+291-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:43:13-45:29
+292                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+292-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:17-85
+292-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:44:25-82
+293            </intent-filter>
+294            <intent-filter>
+294-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:46:13-48:29
+295                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+295-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:17-88
+295-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:47:25-85
+296            </intent-filter>
+297            <intent-filter>
+297-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:49:13-51:29
+298                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+298-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:17-95
+298-->[androidx.profileinstaller:profileinstaller:1.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\de972476c557b0398fe08d08cbd01506\transformed\profileinstaller-1.3.1\AndroidManifest.xml:50:25-92
+299            </intent-filter>
+300        </receiver>
+301    </application>
+302
+303</manifest>

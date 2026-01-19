@@ -1,5 +1,6 @@
 package com.example.tasksocial.features.task_panel.ui
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -14,35 +15,89 @@ import java.time.format.DateTimeFormatter
 import java.time.temporal.ChronoUnit
 import kotlin.random.Random
 
-class TaskPanelViewModel : ViewModel() {
+import android.content.Context
+import com.example.tasksocial.core.auth.AuthManager
+import com.example.tasksocial.core.data.local.database.DatabaseProvider
+import com.example.tasksocial.core.data.local.repository.LocalTaskRepository
+import com.example.tasksocial.features.calendar.data.DayProductivity
+import com.google.firebase.auth.FirebaseAuth
+
+class TaskPanelViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val taskRepository: LocalTaskRepository? = 
+        try {
+            DatabaseProvider.initialize(getApplication())
+            DatabaseProvider.getTaskRepository()
+        } catch (e: Exception) {
+            android.util.Log.e("TaskPanelViewModel", "Failed to initialize database", e)
+            null
+        }
     
     private val _uiState = MutableStateFlow(TaskPanelUiState())
     val uiState: StateFlow<TaskPanelUiState> = _uiState.asStateFlow()
 
-    private val _allTasks = mutableListOf<CalendarTask>()
-    
+    private var _allTasks = mutableListOf<CalendarTask>()
+
+    /**
+     * Get current user ID from Firebase Auth or AuthManager
+     * Returns null for guest mode or if not logged in
+     */
+    private fun getCurrentUserId(): String? {
+        return try {
+            // Try Firebase Auth first
+            val firebaseUser = FirebaseAuth.getInstance().currentUser
+            if (firebaseUser != null && firebaseUser.uid.isNotBlank()) {
+                return firebaseUser.uid
+            }
+            
+            // Fallback to AuthManager
+            val user = AuthManager.getCurrentUser()
+            val userId = user?.id
+            if (userId.isNullOrBlank()) {
+                null
+            } else {
+                userId
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
+    }
+
     init {
-        // Start with an empty task list
-        loadAllSummaries()
         loadInitialData()
     }
     
     private fun loadInitialData() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
-            
-            // Use the in-memory list as the source of truth
-            val userTasks = _allTasks
-            
-            // Load data based on current view
-            when (_uiState.value.currentViewType) {
-                TaskPanelViewType.DAY -> loadDayData(_uiState.value.selectedDate, userTasks)
-                TaskPanelViewType.WEEK -> loadWeekData(_uiState.value.selectedWeekStart, userTasks)
-                TaskPanelViewType.YEAR -> loadYearData(_uiState.value.selectedYear, userTasks)
+            val userId = getCurrentUserId()
+            if (userId == null) {
+                // Guest mode or not logged in - use empty list
+                _allTasks = mutableListOf()
+                handleTaskUpdates(emptyList())
+                _uiState.value = _uiState.value.copy(isLoading = false)
+                return@launch
             }
-            
-            _uiState.value = _uiState.value.copy(isLoading = false)
+
+            taskRepository?.getTasks(userId)?.collect { userTasks ->
+                handleTaskUpdates(userTasks)
+            }
         }
+    }
+
+    private fun handleTaskUpdates(userTasks: List<CalendarTask>) {
+        _allTasks = userTasks.toMutableList()
+        loadAllSummaries()
+
+        // Load data based on current view
+        when (_uiState.value.currentViewType) {
+            TaskPanelViewType.DAY -> loadDayData(_uiState.value.selectedDate, userTasks)
+            TaskPanelViewType.WEEK -> loadWeekData(_uiState.value.selectedWeekStart, userTasks)
+            TaskPanelViewType.YEAR -> loadYearData(_uiState.value.selectedYear, userTasks)
+        }
+
+        _uiState.value = _uiState.value.copy(isLoading = false)
     }
     
     fun changeViewType(viewType: TaskPanelViewType) {
@@ -112,21 +167,40 @@ class TaskPanelViewModel : ViewModel() {
     
     fun toggleTaskCompletion(taskId: String) {
         viewModelScope.launch {
-            // Update the task in our master list
-            val taskIndex = _allTasks.indexOfFirst { it.id == taskId }
-            if (taskIndex != -1) {
-                val task = _allTasks[taskIndex]
-                val newStatus = if (task.status == TaskStatus.COMPLETED) TaskStatus.PENDING else TaskStatus.COMPLETED
-                _allTasks[taskIndex] = task.copy(
-                    status = newStatus,
-                    completedAt = if (newStatus == TaskStatus.COMPLETED) LocalDateTime.now() else null
-                )
-            }
+            try {
+                val userId = getCurrentUserId()
+                
+                val taskIndex = _allTasks.indexOfFirst { it.id == taskId }
+                if (taskIndex != -1) {
+                        val task = _allTasks[taskIndex]
+                    val wasCompleted = task.status == TaskStatus.COMPLETED
+                    val newStatus = if (wasCompleted) TaskStatus.PENDING else TaskStatus.COMPLETED
+                    val updatedTask = task.copy(
+                        status = newStatus,
+                        completedAt = if (newStatus == TaskStatus.COMPLETED) LocalDateTime.now() else null
+                    )
+                    _allTasks[taskIndex] = updatedTask
+                    
+                    // Only update in database if user is logged in
+                    userId?.let {
+                        try {
+                            taskRepository?.updateTask(updatedTask, it)
+                        } catch (e: Exception) {
+                            e.printStackTrace()
+                            // Continue with local update even if database update fails
+                        }
+                    }
+                }
 
-            updateTasksInCurrentView(_allTasks)
-            applyFilters()
+                updateTasksInCurrentView(_allTasks)
+                applyFilters()
+            } catch (e: Exception) {
+                e.printStackTrace()
+                // Don't crash - just log the error
+            }
         }
     }
+    
     
     private fun getCurrentTasks(): List<CalendarTask> {
         return when (_uiState.value.currentViewType) {
@@ -146,6 +220,29 @@ class TaskPanelViewModel : ViewModel() {
     ) {
         viewModelScope.launch {
             try {
+                val userId = getCurrentUserId()
+                if (userId.isNullOrBlank()) {
+                    // User not logged in - add task locally only
+                    val newTask = CalendarTask(
+                        id = "task_${System.currentTimeMillis()}",
+                        title = title.trim(),
+                        description = description.trim(),
+                        category = category,
+                        priority = priority,
+                        dueDate = dueDate,
+                        status = TaskStatus.PENDING,
+                        createdAt = LocalDateTime.now(),
+                        tags = emptyList(),
+                        completedAt = null,
+                        estimatedDuration = estimatedDuration
+                    )
+                    _allTasks.add(newTask)
+                    updateTasksInCurrentView(_allTasks)
+                    refreshCurrentView()
+                    loadAllSummaries()
+                    return@launch
+                }
+                
                 // Input validation
                 if (title.isBlank()) {
                     // In a real app, you might want to show an error message to the user
@@ -166,9 +263,9 @@ class TaskPanelViewModel : ViewModel() {
                     estimatedDuration = estimatedDuration
                 )
                 
-                // Add the new task to our master list
+                taskRepository?.insertTask(newTask, userId)
                 _allTasks.add(newTask)
-                
+
                 // Update the UI with the new task
                 updateTasksInCurrentView(_allTasks)
                 

@@ -3,24 +3,24 @@
 3    package="com.example.tasksocial.core.theme.test" >
 4
 5    <uses-sdk
-5-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:5:5-74
+5-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:5:5-74
 6        android:minSdkVersion="26"
-6-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:5:15-41
+6-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:5:15-41
 7        android:targetSdkVersion="26" />
-7-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:5:42-71
+7-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:5:42-71
 8
 9    <instrumentation
-9-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:11:5-15:88
+9-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:11:5-15:88
 10        android:name="androidx.test.runner.AndroidJUnitRunner"
-10-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:11:22-76
+10-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:11:22-76
 11        android:functionalTest="false"
-11-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:14:22-52
+11-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:14:22-52
 12        android:handleProfiling="false"
-12-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:13:22-53
+12-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:13:22-53
 13        android:label="Tests for com.example.tasksocial.core.theme.test"
-13-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:15:22-86
+13-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:15:22-86
 14        android:targetPackage="com.example.tasksocial.core.theme.test" />
-14-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:12:22-84
+14-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:12:22-84
 15
 16    <uses-permission android:name="android.permission.REORDER_TASKS" />
 16-->[androidx.test:core:1.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4fd90a2d97feed3614e0ea5e2e2c5bf0\transformed\core-1.5.0\AndroidManifest.xml:24:5-72
@@ -40,14 +40,14 @@
 22    </queries>
 23
 24    <application
-24-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:7:5-9:19
+24-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:7:5-9:19
 25        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 25-->[androidx.core:core:1.8.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0\AndroidManifest.xml:24:18-86
 26        android:debuggable="true"
 27        android:extractNativeLibs="false" >
 28        <uses-library android:name="android.test.runner" />
-28-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:8:9-60
-28-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16664969768989512688.xml:8:23-57
+28-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:8:9-60
+28-->D:\TaskSocial\TaskSocial\core\theme\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest6195154283260192024.xml:8:23-57
 29
 30        <activity
 30-->[androidx.test:core:1.5.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4fd90a2d97feed3614e0ea5e2e2c5bf0\transformed\core-1.5.0\AndroidManifest.xml:27:9-34:20

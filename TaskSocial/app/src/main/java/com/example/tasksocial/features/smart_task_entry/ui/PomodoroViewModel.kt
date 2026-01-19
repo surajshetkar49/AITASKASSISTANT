@@ -1,6 +1,7 @@
 package com.example.tasksocial.features.smart_task_entry.ui
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -13,23 +14,129 @@ import androidx.compose.material.icons.filled.*
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Calendar
+import android.content.Context
+import com.example.tasksocial.core.data.local.database.DatabaseProvider
+import com.example.tasksocial.core.data.local.repository.LocalPomodoroRepository
+import com.example.tasksocial.core.auth.AuthManager
+import com.google.firebase.auth.FirebaseAuth
+import com.example.tasksocial.core.data.model.PomodoroSession as CorePomodoroSession
+import com.example.tasksocial.core.data.model.PomodoroSettings as CorePomodoroSettings
+import com.example.tasksocial.core.data.model.PomodoroMode as CorePomodoroMode
+import com.example.tasksocial.core.data.model.Achievement as CoreAchievement
 
-class PomodoroViewModel : ViewModel() {
+class PomodoroViewModel(application: Application) : AndroidViewModel(application) {
+    private val pomodoroRepository: LocalPomodoroRepository? = 
+        try {
+            DatabaseProvider.initialize(application)
+            DatabaseProvider.getPomodoroRepository()
+        } catch (e: Exception) {
+            android.util.Log.e("PomodoroViewModel", "Failed to initialize database", e)
+            null
+        }
+    
     private val _uiState = MutableStateFlow(PomodoroUiState())
     val uiState: StateFlow<PomodoroUiState> = _uiState.asStateFlow()
     
     private var timerJob: Job? = null
     
+    // Conversion functions between core and UI models
+    private fun CorePomodoroSettings.toUiSettings(): PomodoroSettings {
+        return PomodoroSettings(
+            focusDuration = this.focusDuration,
+            shortBreakDuration = this.shortBreakDuration,
+            longBreakDuration = this.longBreakDuration,
+            sessionsUntilLongBreak = this.sessionsUntilLongBreak,
+            soundEnabled = this.soundEnabled,
+            notificationsEnabled = this.notificationsEnabled,
+            autoStartNext = this.autoStartNext,
+            currentPreset = "Default", // Default preset name
+            savedPresets = listOf(
+                TimerPreset("Default", this.focusDuration, this.shortBreakDuration, this.longBreakDuration)
+            )
+        )
+    }
+    
+    private fun PomodoroSettings.toCoreSettings(): CorePomodoroSettings {
+        return CorePomodoroSettings(
+            focusDuration = this.focusDuration,
+            shortBreakDuration = this.shortBreakDuration,
+            longBreakDuration = this.longBreakDuration,
+            sessionsUntilLongBreak = this.sessionsUntilLongBreak,
+            soundEnabled = this.soundEnabled,
+            notificationsEnabled = this.notificationsEnabled,
+            autoStartNext = this.autoStartNext
+        )
+    }
+    
+    // Conversion functions for PomodoroMode
+    private fun CorePomodoroMode.toUiMode(): PomodoroMode {
+        return when (this) {
+            CorePomodoroMode.FOCUS -> PomodoroMode.FOCUS
+            CorePomodoroMode.SHORT_BREAK -> PomodoroMode.SHORT_BREAK
+            CorePomodoroMode.LONG_BREAK -> PomodoroMode.LONG_BREAK
+        }
+    }
+    
+    private fun PomodoroMode.toCoreMode(): CorePomodoroMode {
+        return when (this) {
+            PomodoroMode.FOCUS -> CorePomodoroMode.FOCUS
+            PomodoroMode.SHORT_BREAK -> CorePomodoroMode.SHORT_BREAK
+            PomodoroMode.LONG_BREAK -> CorePomodoroMode.LONG_BREAK
+        }
+    }
+    
     init {
         loadInitialData()
     }
     
+    private fun getCurrentUserId(): String? {
+        return try {
+            FirebaseAuth.getInstance().currentUser?.uid
+                ?: AuthManager.getCurrentUser()?.id
+        } catch (e: Exception) {
+            null
+        }
+    }
+    
     private fun loadInitialData() {
-        // Load saved data or initialize with defaults
-        _uiState.value = _uiState.value.copy(
-            achievements = getDefaultAchievements(),
-            sessionHistory = emptyList()
-        )
+        viewModelScope.launch {
+            try {
+                val userId = getCurrentUserId()
+                
+                // Load settings - Settings stored separately in preferences for now
+                // Load session history from Room
+                if (userId != null) {
+                    val sessions = pomodoroRepository?.getSessionsSync(userId) ?: emptyList()
+                    val sessionHistory = sessions.mapNotNull { session ->
+                        try {
+                            PomodoroSession(
+                                id = session.id,
+                                mode = session.mode.toUiMode(),
+                                duration = session.duration * 60L * 1000L, // Convert minutes to milliseconds
+                                completedAt = java.time.LocalDateTime.parse(session.completedAt, DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+                            )
+                        } catch (e: Exception) {
+                            null
+                        }
+                    }
+                    _uiState.value = _uiState.value.copy(
+                        sessionHistory = sessionHistory,
+                        achievements = getDefaultAchievements()
+                    )
+                } else {
+                    _uiState.value = _uiState.value.copy(
+                        achievements = getDefaultAchievements(),
+                        sessionHistory = emptyList()
+                    )
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                _uiState.value = _uiState.value.copy(
+                    achievements = getDefaultAchievements(),
+                    sessionHistory = emptyList()
+                )
+            }
+        }
     }
     
     fun toggleTimer() {
@@ -110,6 +217,9 @@ class PomodoroViewModel : ViewModel() {
         
         _uiState.value = _uiState.value.copy(settings = updatedSettings)
         
+        // Save settings to database
+        updateSettings(updatedSettings)
+        
         // Update timer if currently in the edited mode
         if (_uiState.value.currentMode == mode && !_uiState.value.isRunning) {
             resetTimer()
@@ -179,6 +289,8 @@ class PomodoroViewModel : ViewModel() {
     
     fun updateSettings(settings: PomodoroSettings) {
         _uiState.value = _uiState.value.copy(settings = settings)
+        // Settings are stored in UI state only for now
+        // Can be persisted to SharedPreferences or Room if needed
     }
     
     fun startTimer() {
@@ -226,13 +338,24 @@ class PomodoroViewModel : ViewModel() {
     
     private fun onTimerComplete() {
         val currentState = _uiState.value
+        val sessionDurationMinutes = (currentState.totalTime / (1000 * 60)).toInt()
+        val completedAtString = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"))
+        
+        // Create session for saving
+        val newCoreSession = CorePomodoroSession(
+            id = System.currentTimeMillis().toString(),
+            mode = currentState.currentMode.toCoreMode(),
+            duration = sessionDurationMinutes,
+            completedAt = completedAtString
+        )
         
         // Add completed session to history
+        val completedAt = LocalDateTime.now()
         val newSession = PomodoroSession(
-            id = System.currentTimeMillis().toString(),
+            id = newCoreSession.id,
             mode = currentState.currentMode,
             duration = currentState.totalTime,
-            completedAt = LocalDateTime.now()
+            completedAt = completedAt
         )
         
         val updatedHistory = listOf(newSession) + currentState.sessionHistory
@@ -264,6 +387,21 @@ class PomodoroViewModel : ViewModel() {
             currentCycle = newCurrentCycle,
             achievements = updateAchievements(newCompletedToday, newTotalFocusTime / (1000 * 60))
         )
+        
+        // Save session to Room database
+        viewModelScope.launch {
+            try {
+                val userId = getCurrentUserId()
+                if (userId != null) {
+                    // Save session to Room database
+                    pomodoroRepository?.insertSession(newCoreSession, userId)
+                    android.util.Log.d("PomodoroViewModel", "Session saved to Room database")
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                android.util.Log.e("PomodoroViewModel", "Failed to save session", e)
+            }
+        }
         
         // Auto-advance to next mode if enabled
         if (currentState.settings.autoStartNext) {

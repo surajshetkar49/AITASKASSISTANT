@@ -1,0 +1,282 @@
+<libraries>
+  <library
+      name="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk8\1.9.0\e000bd084353d84c9e888f6fb341dc1f5b79d948\kotlin-stdlib-jdk8-1.9.0.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.0"/>
+  <library
+      name="androidx.core:core-ktx:1.8.0@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3b230e670939a2166f52a7cfa23891d5\transformed\core-ktx-1.8.0\jars\classes.jar"
+      resolved="androidx.core:core-ktx:1.8.0"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3b230e670939a2166f52a7cfa23891d5\transformed\core-ktx-1.8.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-jdk7\1.9.0\f320478990d05e0cfaadd74f9619fd6027adbf37\kotlin-stdlib-jdk7-1.9.0.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.9.0"/>
+  <library
+      name="org.jetbrains.kotlin:kotlin-stdlib:1.9.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib\1.9.0\8ee15ef0c67dc83d874f412d84378d7f0eb50b63\kotlin-stdlib-1.9.0.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib:1.9.0"/>
+  <library
+      name="org.jetbrains.kotlin:kotlin-stdlib-common:1.9.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.jetbrains.kotlin\kotlin-stdlib-common\1.9.0\cd65c21cfd1eec4d44ef09f9f52b6d9f8a720636\kotlin-stdlib-common-1.9.0.jar"
+      resolved="org.jetbrains.kotlin:kotlin-stdlib-common:1.9.0"/>
+  <library
+      name="org.jetbrains:annotations:13.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.jetbrains\annotations\13.0\919f0dfe192fb4e063e7dacadee7f8bb9a2672a9\annotations-13.0.jar"
+      resolved="org.jetbrains:annotations:13.0"/>
+  <library
+      name="androidx.core:core:1.8.0@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0\jars\classes.jar"
+      resolved="androidx.core:core:1.8.0"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-runtime:2.3.1@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5d89b9aecfb9ecc7484b121aa7e1c2b0\transformed\lifecycle-runtime-2.3.1\jars\classes.jar"
+      resolved="androidx.lifecycle:lifecycle-runtime:2.3.1"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5d89b9aecfb9ecc7484b121aa7e1c2b0\transformed\lifecycle-runtime-2.3.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.versionedparcelable:versionedparcelable:1.1.1@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5506a24a776319a2527b9b61121f0c14\transformed\versionedparcelable-1.1.1\jars\classes.jar"
+      resolved="androidx.versionedparcelable:versionedparcelable:1.1.1"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\5506a24a776319a2527b9b61121f0c14\transformed\versionedparcelable-1.1.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.lifecycle:lifecycle-common:2.3.1@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\androidx.lifecycle\lifecycle-common\2.3.1\fc466261d52f4433863642fb40d12441ae274a98\lifecycle-common-2.3.1.jar"
+      resolved="androidx.lifecycle:lifecycle-common:2.3.1"/>
+  <library
+      name="androidx.arch.core:core-common:2.1.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\androidx.arch.core\core-common\2.1.0\b3152fc64428c9354344bd89848ecddc09b6f07e\core-common-2.1.0.jar"
+      resolved="androidx.arch.core:core-common:2.1.0"/>
+  <library
+      name="androidx.collection:collection:1.0.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\androidx.collection\collection\1.0.0\42858b26cafdaa69b6149f45dfc2894007bc2c7a\collection-1.0.0.jar"
+      resolved="androidx.collection:collection:1.0.0"/>
+  <library
+      name="androidx.annotation:annotation:1.2.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\androidx.annotation\annotation\1.2.0\57136ff68ee784c6e19db34ed4a175338fadfde1\annotation-1.2.0.jar"
+      resolved="androidx.annotation:annotation:1.2.0"/>
+  <library
+      name="androidx.annotation:annotation-experimental:1.1.0@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c440585c71274fa87de9b480c0a4f50a\transformed\annotation-experimental-1.1.0\jars\classes.jar"
+      resolved="androidx.annotation:annotation-experimental:1.1.0"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\c440585c71274fa87de9b480c0a4f50a\transformed\annotation-experimental-1.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.concurrent:concurrent-futures:1.0.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\androidx.concurrent\concurrent-futures\1.0.0\c1e77e3ee6f4643b77496a1ddf7a2eef1aefdaa1\concurrent-futures-1.0.0.jar"
+      resolved="androidx.concurrent:concurrent-futures:1.0.0"/>
+  <library
+      name="androidx.arch.core:core-runtime:2.1.0@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3d9b5c3920609e1638049d75d4aad1b0\transformed\core-runtime-2.1.0\jars\classes.jar"
+      resolved="androidx.arch.core:core-runtime:2.1.0"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\3d9b5c3920609e1638049d75d4aad1b0\transformed\core-runtime-2.1.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.guava:listenablefuture:1.0@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\com.google.guava\listenablefuture\1.0\c949a840a6acbc5268d088e47b04177bf90b3cad\listenablefuture-1.0.jar"
+      resolved="com.google.guava:listenablefuture:1.0"/>
+  <library
+      name=":@@:core:config::debug"
+      jars="D:\TaskSocial\TaskSocial\core\config\build\.transforms\07af8ee485478c3dbb9587a52176b588\transformed\out\jars\classes.jar;D:\TaskSocial\TaskSocial\core\config\build\.transforms\07af8ee485478c3dbb9587a52176b588\transformed\out\jars\libs\R.jar"
+      resolved="TaskSocial.core:config:unspecified"
+      folder="D:\TaskSocial\TaskSocial\core\config\build\.transforms\07af8ee485478c3dbb9587a52176b588\transformed\out"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="junit:junit:4.13.2@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\junit\junit\4.13.2\8ac9e16d933b6fb43bc7f576336b8f4d7eb5ba12\junit-4.13.2.jar"
+      resolved="junit:junit:4.13.2"/>
+  <library
+      name="org.hamcrest:hamcrest-core:1.3@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.hamcrest\hamcrest-core\1.3\42a25dc3219429f0e5d060061f71acb49bf010a0\hamcrest-core-1.3.jar"
+      resolved="org.hamcrest:hamcrest-core:1.3"/>
+  <library
+      name="androidx.test.ext:junit:1.1.5@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\345597f96a17fab848b8997b95eeecad\transformed\junit-1.1.5\jars\classes.jar"
+      resolved="androidx.test.ext:junit:1.1.5"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\345597f96a17fab848b8997b95eeecad\transformed\junit-1.1.5"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.test.espresso:espresso-core:3.5.1@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bfe197b003cb9214f7268ff4a0579575\transformed\espresso-core-3.5.1\jars\classes.jar"
+      resolved="androidx.test.espresso:espresso-core:3.5.1"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\bfe197b003cb9214f7268ff4a0579575\transformed\espresso-core-3.5.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.test:runner:1.5.2@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\377d0bf61eeb2f5596aea3b15ef69e57\transformed\runner-1.5.2\jars\classes.jar"
+      resolved="androidx.test:runner:1.5.2"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\377d0bf61eeb2f5596aea3b15ef69e57\transformed\runner-1.5.2"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="org.hamcrest:hamcrest-integration:1.3@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.hamcrest\hamcrest-integration\1.3\5de0c73fef18917cd85d0ab70bb23818685e4dfd\hamcrest-integration-1.3.jar"
+      resolved="org.hamcrest:hamcrest-integration:1.3"/>
+  <library
+      name="org.hamcrest:hamcrest-library:1.3@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\org.hamcrest\hamcrest-library\1.3\4785a3c21320980282f9f33d0d1264a69040538f\hamcrest-library-1.3.jar"
+      resolved="org.hamcrest:hamcrest-library:1.3"/>
+  <library
+      name="androidx.test:core:1.5.0@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4fd90a2d97feed3614e0ea5e2e2c5bf0\transformed\core-1.5.0\jars\classes.jar"
+      resolved="androidx.test:core:1.5.0"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\4fd90a2d97feed3614e0ea5e2e2c5bf0\transformed\core-1.5.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.test.services:storage:1.4.2@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\90091e049f4bb233912d2dc84d0dc23a\transformed\storage-1.4.2\jars\classes.jar"
+      resolved="androidx.test.services:storage:1.4.2"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\90091e049f4bb233912d2dc84d0dc23a\transformed\storage-1.4.2"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.test:monitor:1.6.1@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\1340302be95f2198f9922ab390e86db8\transformed\monitor-1.6.1\jars\classes.jar"
+      resolved="androidx.test:monitor:1.6.1"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\1340302be95f2198f9922ab390e86db8\transformed\monitor-1.6.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.test:annotation:1.0.1@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\967fbff40d5256837b74f2be5a86f621\transformed\annotation-1.0.1\jars\classes.jar"
+      resolved="androidx.test:annotation:1.0.1"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\967fbff40d5256837b74f2be5a86f621\transformed\annotation-1.0.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="androidx.tracing:tracing:1.0.0@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8fd0bca8bee1558cc700eede98017e8d\transformed\tracing-1.0.0\jars\classes.jar"
+      resolved="androidx.tracing:tracing:1.0.0"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\8fd0bca8bee1558cc700eede98017e8d\transformed\tracing-1.0.0"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.google.code.findbugs:jsr305:2.0.2@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\com.google.code.findbugs\jsr305\2.0.2\516c03b21d50a644d538de0f0369c620989cd8f0\jsr305-2.0.2.jar"
+      resolved="com.google.code.findbugs:jsr305:2.0.2"/>
+  <library
+      name="androidx.test.espresso:espresso-idling-resource:3.5.1@aar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6407f0a8d4ecd365c462c8eb926be8aa\transformed\espresso-idling-resource-3.5.1\jars\classes.jar"
+      resolved="androidx.test.espresso:espresso-idling-resource:3.5.1"
+      folder="C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\6407f0a8d4ecd365c462c8eb926be8aa\transformed\espresso-idling-resource-3.5.1"
+      manifest="AndroidManifest.xml"
+      resFolder="res"
+      assetsFolder="assets"
+      lintJar="lint.jar"
+      publicResources="public.txt"
+      symbolFile="R.txt"
+      externalAnnotations="annotations.zip"
+      proguardRules="proguard.txt"/>
+  <library
+      name="com.squareup:javawriter:2.1.1@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\com.squareup\javawriter\2.1.1\67ff45d9ae02e583d0f9b3432a5ebbe05c30c966\javawriter-2.1.1.jar"
+      resolved="com.squareup:javawriter:2.1.1"/>
+  <library
+      name="javax.inject:javax.inject:1@jar"
+      jars="C:\Users\Suraj Shetkar\.gradle\caches\modules-2\files-2.1\javax.inject\javax.inject\1\6975da39a7040257bd51d21a231b76c915872d38\javax.inject-1.jar"
+      resolved="javax.inject:javax.inject:1"/>
+</libraries>

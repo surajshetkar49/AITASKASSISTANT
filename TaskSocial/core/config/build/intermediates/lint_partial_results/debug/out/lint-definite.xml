@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.2.0" type="incidents">
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.core:core-ktx than 1.8.0 is available: 1.17.0">
+        <fix-replace
+            description="Change to 1.17.0"
+            family="Update versions"
+            oldString="1.8.0"
+            replacement="1.17.0"/>
+        <location
+            file="${:core:config*projectDir}/build.gradle.kts"
+            line="42"
+            column="21"
+            startOffset="1194"
+            endLine="42"
+            endColumn="49"
+            endOffset="1222"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.3.0">
+        <fix-replace
+            description="Change to 1.3.0"
+            family="Update versions"
+            oldString="1.1.5"
+            replacement="1.3.0"/>
+        <location
+            file="${:core:config*projectDir}/build.gradle.kts"
+            line="45"
+            column="32"
+            startOffset="1306"
+            endLine="45"
+            endColumn="61"
+            endOffset="1335"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.7.0">
+        <fix-replace
+            description="Change to 3.7.0"
+            family="Update versions"
+            oldString="3.5.1"
+            replacement="3.7.0"/>
+        <location
+            file="${:core:config*projectDir}/build.gradle.kts"
+            line="46"
+            column="32"
+            startOffset="1369"
+            endLine="46"
+            endColumn="74"
+            endOffset="1411"/>
+    </incident>
+
+</incidents>

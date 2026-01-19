@@ -1,6 +1,7 @@
 package com.example.tasksocial.features.calendar.ui
 
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
@@ -15,8 +16,22 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.YearMonth
 import java.util.*
+import com.example.tasksocial.core.data.local.database.DatabaseProvider
+import com.example.tasksocial.core.data.local.repository.LocalTaskRepository
+import com.google.firebase.auth.FirebaseAuth
+import com.example.tasksocial.core.auth.AuthManager
 
-class CalendarViewModel : ViewModel() {
+class CalendarViewModel(application: Application) : AndroidViewModel(application) {
+    
+    private val taskRepository: LocalTaskRepository? by lazy {
+        try {
+            DatabaseProvider.initialize(application)
+            DatabaseProvider.getTaskRepository()
+        } catch (e: Exception) {
+            android.util.Log.e("CalendarViewModel", "Failed to initialize database", e)
+            null
+        }
+    }
     
     private val _uiState = MutableStateFlow(CalendarUiState())
     val uiState: StateFlow<CalendarUiState> = _uiState.asStateFlow()
@@ -90,30 +105,48 @@ class CalendarViewModel : ViewModel() {
         }
     }
     
+    private fun getCurrentUserId(): String? {
+        return try {
+            val firebaseUser = FirebaseAuth.getInstance().currentUser
+            if (firebaseUser != null && firebaseUser.uid.isNotBlank()) {
+                return firebaseUser.uid
+            }
+            val user = AuthManager.getCurrentUser()
+            user?.id?.ifBlank { null }
+        } catch (e: Exception) {
+            null
+        }
+    }
+
     private fun loadInitialData() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isLoading = true)
-            
-            // Initialize with empty data - real user data will be loaded from database
-            val emptyTasks = emptyList<CalendarTask>()
-            val emptyEvents = emptyList<CalendarEvent>()
-            val emptyProductivityData = emptyMap<LocalDate, DayProductivity>()
-            val defaultBadges = getDefaultBadges()
-            
-            _uiState.value = _uiState.value.copy(
-                isLoading = false,
-                tasks = emptyTasks,
-                events = emptyEvents,
-                productivityData = emptyProductivityData,
-                badges = defaultBadges,
-                currentStreak = 0,
-                weeklyCompletionRate = 0f,
-                monthlyCompletionRate = 0f
-            )
-            
-            updateTasksForSelectedDate()
-            generateDailyAgenda()
+            val userId = getCurrentUserId()
+            if (userId == null) {
+                handleDataUpdate(emptyList(), emptyList())
+                return@launch
+            }
+
+            taskRepository?.getTasks(userId)?.collect { tasks ->
+                handleDataUpdate(tasks, _uiState.value.events)
+            }
         }
+    }
+
+    private fun handleDataUpdate(tasks: List<CalendarTask>, events: List<CalendarEvent>) {
+        val productivityData = calculateProductivityData(tasks)
+        _uiState.value = _uiState.value.copy(
+            isLoading = false,
+            tasks = tasks,
+            events = events,
+            productivityData = productivityData,
+            badges = getDefaultBadges(), // This can be updated with real data later
+            currentStreak = calculateCurrentStreak(productivityData),
+            weeklyCompletionRate = calculateWeeklyCompletionRate(tasks),
+            monthlyCompletionRate = calculateMonthlyCompletionRate(tasks)
+        )
+        updateTasksForSelectedDate()
+        generateDailyAgenda()
     }
     
     private fun loadCalendarData() {
@@ -193,38 +226,31 @@ class CalendarViewModel : ViewModel() {
     // Task Management Methods
     
     private fun createTask(task: CalendarTask) {
-        val updatedTasks = _uiState.value.tasks + task
-        _uiState.value = _uiState.value.copy(
-            tasks = updatedTasks,
-            showTaskCreationDialog = false
-        )
-        updateTasksForSelectedDate()
+        viewModelScope.launch {
+            val userId = getCurrentUserId() ?: return@launch
+            taskRepository?.insertTask(task, userId)
+            _uiState.value = _uiState.value.copy(showTaskCreationDialog = false)
+        }
     }
     
     private fun updateTask(task: CalendarTask) {
-        val updatedTasks = _uiState.value.tasks.map { if (it.id == task.id) task else it }
-        _uiState.value = _uiState.value.copy(tasks = updatedTasks)
-        updateTasksForSelectedDate()
+        viewModelScope.launch {
+            val userId = getCurrentUserId() ?: return@launch
+            taskRepository?.updateTask(task, userId)
+        }
     }
     
     private fun deleteTask(taskId: String) {
-        val updatedTasks = _uiState.value.tasks.filter { it.id != taskId }
-        _uiState.value = _uiState.value.copy(tasks = updatedTasks)
-        updateTasksForSelectedDate()
+        viewModelScope.launch {
+            taskRepository?.deleteTask(taskId)
+        }
     }
     
     private fun completeTask(taskId: String) {
-        val updatedTasks = _uiState.value.tasks.map { task ->
-            if (task.id == taskId) {
-                task.copy(
-                    status = TaskStatus.COMPLETED,
-                    completedAt = LocalDateTime.now()
-                )
-            } else task
+        viewModelScope.launch {
+            taskRepository?.updateTaskStatus(taskId, TaskStatus.COMPLETED)
+            checkForNewBadges()
         }
-        _uiState.value = _uiState.value.copy(tasks = updatedTasks)
-        updateTasksForSelectedDate()
-        checkForNewBadges()
     }
     
     private fun markTaskInProgress(taskId: String) {
@@ -544,6 +570,24 @@ class CalendarViewModel : ViewModel() {
         }
     }
     
+    private fun calculateProductivityData(tasks: List<CalendarTask>): Map<LocalDate, DayProductivity> {
+        return tasks.groupBy { it.dueDate }.mapValues { entry ->
+            val date = entry.key
+            val dayTasks = entry.value
+            val completed = dayTasks.count { it.status == TaskStatus.COMPLETED }
+            val total = dayTasks.size
+            val focusTime = dayTasks.sumOf { it.estimatedDuration ?: 0 }
+            val productivityScore = if (total > 0) completed.toFloat() / total.toFloat() else 0f
+            DayProductivity(
+                date = date,
+                tasksCompleted = completed,
+                tasksTotal = total,
+                focusTimeMinutes = focusTime,
+                productivityScore = productivityScore
+            )
+        }
+    }
+
     private fun checkForNewBadges() {
         // Check for achievement unlocks based on completed tasks
         val completedToday = _uiState.value.tasks.count { 

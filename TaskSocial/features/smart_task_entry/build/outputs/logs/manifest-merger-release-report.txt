@@ -1,0 +1,16 @@
+-- Merging decision tree log ---
+manifest
+ADDED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml:2:13-83
+INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml:2:13-83
+	package
+		INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml
+	xmlns:android
+		ADDED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml:2:23-81
+uses-sdk
+INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml reason: use-sdk injection requested
+INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml
+INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml
+	android:targetSdkVersion
+		INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml
+	android:minSdkVersion
+		INJECTED from D:\TaskSocial\TaskSocial\features\smart_task_entry\build\intermediates\tmp\ProcessLibraryManifest\release\tempAndroidManifest3901615297813236736.xml

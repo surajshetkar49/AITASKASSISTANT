@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.tasksocial.app-mergeDebugResources-75:/values-v24/values-v24.xml",
+            "outputFile": "com.example.tasksocial.app-mergeDebugResources-76:/values-v24/values-v24.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Suraj Shetkar\\.gradle\\caches\\transforms-3\\53a75240ba1e528d6ac86af7dfd59a4b\\transformed\\media-1.6.0\\res\\values-v24\\values-v24.xml",

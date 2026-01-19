@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.tasksocial.app-mergeDebugResources-75:/values-zh-rTW/values-zh-rTW.xml",
+            "outputFile": "com.example.tasksocial.app-mergeDebugResources-76:/values-zh-rTW/values-zh-rTW.xml",
             "map": [
                 {
                     "source": "C:\\Users\\Suraj Shetkar\\.gradle\\caches\\transforms-3\\a63096c298e6fe69ad603ed75425c14d\\transformed\\ui-release\\res\\values-zh-rTW\\values-zh-rTW.xml",

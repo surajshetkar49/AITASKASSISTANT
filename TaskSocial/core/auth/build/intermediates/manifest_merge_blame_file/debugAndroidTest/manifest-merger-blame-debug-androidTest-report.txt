@@ -3,24 +3,24 @@
 3    package="com.example.tasksocial.core.auth.test" >
 4
 5    <uses-sdk
-5-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:5:5-74
+5-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:5:5-74
 6        android:minSdkVersion="26"
-6-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:5:15-41
+6-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:5:15-41
 7        android:targetSdkVersion="26" />
-7-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:5:42-71
+7-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:5:42-71
 8
 9    <instrumentation
-9-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:11:5-15:87
+9-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:11:5-15:87
 10        android:name="androidx.test.runner.AndroidJUnitRunner"
-10-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:11:22-76
+10-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:11:22-76
 11        android:functionalTest="false"
-11-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:14:22-52
+11-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:14:22-52
 12        android:handleProfiling="false"
-12-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:13:22-53
+12-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:13:22-53
 13        android:label="Tests for com.example.tasksocial.core.auth.test"
-13-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:15:22-85
+13-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:15:22-85
 14        android:targetPackage="com.example.tasksocial.core.auth.test" />
-14-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:12:22-83
+14-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:12:22-83
 15
 16    <uses-permission android:name="android.permission.INTERNET" />
 16-->[com.google.firebase:firebase-auth:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\0751c26f0b4fa57067644f825a815faf\transformed\firebase-auth-22.3.1\AndroidManifest.xml:25:5-67
@@ -49,14 +49,14 @@
 25    </queries>
 26
 27    <application
-27-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:7:5-9:19
+27-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:7:5-9:19
 28        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 28-->[androidx.core:core:1.8.0] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\e2895e05458f0657c3d1bdf79ccf0fc1\transformed\core-1.8.0\AndroidManifest.xml:24:18-86
 29        android:debuggable="true"
 30        android:extractNativeLibs="false" >
 31        <uses-library android:name="android.test.runner" />
-31-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:8:9-60
-31-->D:\TaskSocial\TaskSocial (3)\TaskSocial (3)\TaskSocial (3)\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest16072672621569950819.xml:8:23-57
+31-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:8:9-60
+31-->D:\TaskSocial\TaskSocial\core\auth\build\intermediates\tmp\manifest\androidTest\debug\tempFile1ProcessTestManifest8903692274136759509.xml:8:23-57
 32
 33        <service
 33-->[com.google.firebase:firebase-auth-ktx:22.3.1] C:\Users\Suraj Shetkar\.gradle\caches\transforms-3\83911f254338544dab314a538ab44333\transformed\firebase-auth-ktx-22.3.1\AndroidManifest.xml:8:9-14:19
